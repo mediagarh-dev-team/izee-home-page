@@ -894,46 +894,102 @@
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var SPEED = reduceMotion ? 0 : 45;
 
-    var cardW = 0, step = 0, total = 0, half = 0;
+    // Keep PERSPECTIVE equal to `perspective` in .life-stage (CSS).
+    var PERSPECTIVE = 1400;
+    var TILT_Y = 30;   // rotateY at the edges (deg)
+    var TILT_Z = 7;    // rotateZ at the edges (deg)
+    var DROP = 0.2;    // vertical drop at the edges (x cardW)
+    var LIFT = 0.12;   // translateZ at the edges (x cardW)
+
+    var cardW = 0, gap = 0, step = 0, total = 0, half = 0, range = 1;
     var offset = 0, velocity = 0;
     var hovering = false, dragging = false, inView = false;
     var lastTime = 0, rafId = null;
     var visibleState = new Array(N);
 
+    // Lookup table: linear slot distance u  ->  world x that keeps the visible gap constant
+    var MAP_STEP = 2;
+    var map = [0];
+    var mapMax = 0;
+
+    function pose(x) {
+      var t = x / range;
+      var at = Math.abs(t);
+      return {
+        rotY: -t * TILT_Y,
+        rotZ: t * TILT_Z,
+        ty: t * t * cardW * DROP,
+        tz: at * cardW * LIFT
+      };
+    }
+
+    // Where the left / right edge of a card lands on screen (after rotateY + perspective)
+    function edges(x) {
+      var p = pose(x);
+      var th = p.rotY * Math.PI / 180;
+      var hw = cardW / 2;
+      var c = Math.cos(th), s = Math.sin(th);
+      var right = (x + hw * c) * PERSPECTIVE / (PERSPECTIVE - p.tz + hw * s);
+      var left = (x - hw * c) * PERSPECTIVE / (PERSPECTIVE - p.tz - hw * s);
+      return { left: left, right: right, center: (left + right) / 2 };
+    }
+
+    // Walk outwards from the centre. Each slot moves on screen by
+    // (visible card width + gap), so rotation and perspective can't change the gap.
+    function buildMap() {
+      var maxScreen = half + cardW;
+      var x = 0;
+      map = [0];
+      for (var n = 0; n < 4000; n++) {
+        var e = edges(x);
+        if (e.center >= maxScreen) break;
+        var wanted = (e.right - e.left + gap) / step;          // screen px per px of slot distance
+        var d = (edges(x + 0.5).center - e.center) / 0.5;      // screen px per world px
+        x += (wanted * MAP_STEP) / d;
+        map.push(x);
+      }
+      mapMax = (map.length - 1) * MAP_STEP;
+    }
+
+    function mapX(au) {
+      var k = au / MAP_STEP;
+      var i0 = Math.floor(k);
+      var f = k - i0;
+      return map[i0] + (map[i0 + 1] - map[i0]) * f;
+    }
+
     function measure() {
       var cs = getComputedStyle(stage);
       cardW = parseFloat(cs.getPropertyValue('--card-w')) || 230;
-      var gap = parseFloat(cs.getPropertyValue('--card-gap')) || 30;
+      gap = parseFloat(cs.getPropertyValue('--card-gap')) || 30;
       step = cardW + gap;
       total = N * step;
       half = stage.clientWidth / 2;
+      range = half + step * 0.5;
+      buildMap();
       render();
     }
 
     function render() {
-      var range = half + step * 0.5;
       for (var i = 0; i < N; i++) {
-        var x = ((i * step - offset) % total + total) % total;
-        if (x > total / 2) x -= total;
+        var u = ((i * step - offset) % total + total) % total;
+        if (u > total / 2) u -= total;
+        var au = Math.abs(u);
 
-        var show = Math.abs(x) < half + cardW;
+        var show = au < mapMax;
         if (show !== visibleState[i]) {
           cards[i].style.visibility = show ? 'visible' : 'hidden';
           visibleState[i] = show;
         }
         if (!show) continue;
 
-        var t = x / range;
-        var at = Math.abs(t);
-        var rotY = -t * 30;
-        var rotZ = t * 7;
-        var ty = t * t * cardW * 0.2;
-        var tz = at * cardW * 0.12;
+        var x = mapX(au) * (u < 0 ? -1 : 1);
+        var p = pose(x);
 
         cards[i].style.transform =
-          'translate3d(' + x.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,' + tz.toFixed(1) + 'px)' +
-          ' rotateY(' + rotY.toFixed(2) + 'deg) rotateZ(' + rotZ.toFixed(2) + 'deg)';
-        cards[i].style.zIndex = String(100 - Math.round(at * 50));
+          'translate3d(' + x.toFixed(1) + 'px,' + p.ty.toFixed(1) + 'px,' + p.tz.toFixed(1) + 'px)' +
+          ' rotateY(' + p.rotY.toFixed(2) + 'deg) rotateZ(' + p.rotZ.toFixed(2) + 'deg)';
+        cards[i].style.zIndex = String(100 - Math.round(Math.abs(x / range) * 50));
       }
     }
 
