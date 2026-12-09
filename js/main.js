@@ -1,23 +1,781 @@
-/* =============================================
-   main.js — UI interactions
-   ============================================= */
+/* =========================================================
+   IZee – Home page scripts  (js/main.js)
+   1. Story video (YouTube play / pause)
+   2. Experience slider (grid on desktop, Swiper on tablet/mobile)
+   3. Hero video loader (mobile square / desktop wide)
+   4. Placement Hireathon marquee
+   5. Milestone Journey
+   6. Our Degree Programs (tabs + Swiper per tab)
+   7. Placements / Top Recruiters (video + mobile 2-row marquee)
+   ========================================================= */
 
-// ----- Navbar scroll effect -----
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-  navbar.classList.toggle('scrolled', window.scrollY > 40);
-});
+/* ---------- 1. YouTube: custom play / pause ---------- */
+(function () {
+  var wrap = document.querySelector('[data-yt]');
+  if (!wrap) return;
 
-// ----- Contact form -----
-const form = document.getElementById('contactForm');
-const formSuccess = document.getElementById('formSuccess');
+  var videoId = wrap.getAttribute('data-video-id');
+  var mount = wrap.querySelector('.story-video__player');
+  var btn = wrap.querySelector('.story-video__play');
+  var poster = wrap.querySelector('.story-video__poster');
+  var player = null;
+  var apiRequested = false;
 
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  formSuccess.classList.add('visible');
-  form.reset();
-  setTimeout(() => formSuccess.classList.remove('visible'), 5000);
-});
+  // if your poster image is missing, fall back to the YouTube thumbnail
+  if (poster) {
+    poster.addEventListener(
+      'error',
+      function () {
+        poster.src = 'https://img.youtube.com/vi/' + videoId + '/hqdefault.jpg';
+      },
+      { once: true }
+    );
+  }
 
-// ----- Footer year -----
-document.getElementById('year').textContent = new Date().getFullYear();
+  function loadApi(done) {
+    if (window.YT && window.YT.Player) return done();
+
+    var previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function () {
+      if (previous) previous();
+      done();
+    };
+
+    if (!apiRequested) {
+      apiRequested = true;
+      var s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(s);
+    }
+  }
+
+  function createPlayer() {
+    var holder = document.createElement('div');
+    mount.appendChild(holder);
+
+    player = new YT.Player(holder, {
+      videoId: videoId,
+      playerVars: { autoplay: 1, rel: 0, modestbranding: 1, playsinline: 1 },
+      events: {
+        onReady: function (e) {
+          wrap.classList.remove('is-loading');
+          wrap.classList.add('has-started');
+          e.target.playVideo();
+        },
+        onStateChange: function (e) {
+          var S = YT.PlayerState;
+          if (e.data === S.PLAYING) wrap.classList.add('is-playing');
+          if (e.data === S.PAUSED || e.data === S.ENDED) wrap.classList.remove('is-playing');
+        }
+      }
+    });
+  }
+
+  btn.addEventListener('click', function () {
+    if (!player) {
+      wrap.classList.add('is-loading');
+      loadApi(createPlayer);
+    } else if (player.getPlayerState && player.getPlayerState() === YT.PlayerState.PLAYING) {
+      player.pauseVideo();
+    } else if (player.playVideo) {
+      player.playVideo();
+    }
+  });
+
+  // pause automatically when the video scrolls out of view
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting && player && player.pauseVideo) player.pauseVideo();
+        });
+      },
+      { threshold: 0.2 }
+    ).observe(wrap);
+  }
+})();
+
+/* ---------- 2. Experience cards: grid on desktop, Swiper slider on tablet/mobile ---------- */
+(function () {
+  var el = document.querySelector('.exp-slider');
+  if (!el || typeof Swiper === 'undefined') return;
+
+  var mq = window.matchMedia('(max-width: 991.98px)');
+  var swiper = null;
+
+  function init() {
+    swiper = new Swiper(el, {
+      slidesPerView: 1.12,
+      spaceBetween: 12,
+      grabCursor: true,
+      loop: true,
+      autoplay: {
+        delay: 3000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: { el: el.querySelector('.exp-pagination'), clickable: true },
+      breakpoints: {
+        576: { slidesPerView: 2.1, spaceBetween: 14 },
+        768: { slidesPerView: 2.6, spaceBetween: 16 }
+      }
+    });
+  }
+
+  function update() {
+    if (mq.matches) {
+      if (!swiper) init();
+    } else if (swiper) {
+      swiper.destroy(true, true);
+      swiper = null;
+      // Clear any inline styles Swiper left on the wrapper so the CSS grid restores correctly
+      var wrapper = el.querySelector('.swiper-wrapper');
+      if (wrapper) {
+        wrapper.style.removeProperty('transform');
+        wrapper.style.removeProperty('transition-duration');
+        wrapper.style.removeProperty('will-change');
+        wrapper.style.removeProperty('cursor');
+        wrapper.style.removeProperty('width');
+        wrapper.style.removeProperty('height');
+      }
+      el.style.removeProperty('overflow');
+      el.style.removeProperty('cursor');
+    }
+  }
+
+  update();
+  if (mq.addEventListener) mq.addEventListener('change', update);
+  else mq.addListener(update);
+})();
+
+/* ---------- 3. Hero video: loads only the one that matches the screen (mobile square / desktop wide) ---------- */
+(function () {
+  var mq = window.matchMedia('(max-width: 767.98px)');
+  var desktop = document.querySelector('.hero__video--desktop');
+  var mobile = document.querySelector('.hero__video--mobile');
+
+  function activate(video) {
+    if (!video) return;
+    if (!video.getAttribute('src')) {
+      video.setAttribute('src', video.dataset.src);
+      video.load();
+    }
+    var p = video.play();
+    if (p && p.catch) p.catch(function () { });
+  }
+
+  function deactivate(video) {
+    if (video) video.pause();
+  }
+
+  function update() {
+    if (mq.matches) {
+      deactivate(desktop);
+      activate(mobile);
+    } else {
+      deactivate(mobile);
+      activate(desktop);
+    }
+  }
+
+  update();
+  if (mq.addEventListener) mq.addEventListener('change', update);
+  else mq.addListener(update);
+})();
+
+/* =========================================================
+   4. Placement Hireathon marquee
+   - endless auto scroll (no CSS keyframes, so it never "jumps")
+   - pauses while the mouse is over it
+   - drag / swipe with mouse, touch or pen (with a little inertia)
+   - pauses when off screen; respects prefers-reduced-motion
+   Markup: [data-marquee] > .hire__viewport > .hire__track > .hire-set
+   ========================================================= */
+(function () {
+  var root = document.querySelector('[data-marquee]');
+  if (!root) return;
+
+  var viewport = root.querySelector('.hire__viewport');
+  var track = root.querySelector('.hire__track');
+  var base = track.querySelector('.hire-set');
+  if (!viewport || !track || !base) return;
+
+  var speed = parseFloat(root.getAttribute('data-speed')) || 50; // px per second
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var x = 0; // current translateX
+  var setW = 0; // width of one set of cards
+  var inertia = 0; // px/s left over after a drag
+  var hovering = false;
+  var dragging = false;
+  var inView = true;
+  var lastFrame = 0;
+  var startX = 0,
+    startPos = 0,
+    lastX = 0,
+    lastT = 0;
+
+  function wrap() {
+    if (setW <= 0) return;
+    x = x % setW;
+    if (x > 0) x -= setW;
+  }
+
+  // clone the set enough times to always fill the screen
+  function build() {
+    var old = track.querySelectorAll('[data-clone]');
+    for (var i = 0; i < old.length; i++) old[i].remove();
+
+    setW = base.getBoundingClientRect().width;
+    if (!setW) return;
+
+    var copies = Math.ceil(viewport.clientWidth / setW) + 1;
+    for (var c = 0; c < copies; c++) {
+      var clone = base.cloneNode(true);
+      clone.setAttribute('data-clone', '');
+      clone.setAttribute('aria-hidden', 'true');
+      track.appendChild(clone);
+    }
+    wrap();
+  }
+
+  function frame(now) {
+    var dt = Math.min((now - lastFrame) / 1000, 0.05);
+    lastFrame = now;
+
+    if (!dragging) {
+      var auto = !reduceMotion && !hovering && inView ? speed : 0;
+      x -= auto * dt;
+
+      if (Math.abs(inertia) > 1) {
+        x += inertia * dt;
+        inertia *= Math.pow(0.04, dt); // smooth slow-down
+      } else {
+        inertia = 0;
+      }
+      wrap();
+    }
+
+    track.style.transform = 'translate3d(' + x + 'px,0,0)';
+    requestAnimationFrame(frame);
+  }
+
+  /* ---- hover pause (mouse only) ---- */
+  viewport.addEventListener('pointerenter', function (e) {
+    if (e.pointerType === 'mouse') hovering = true;
+  });
+  viewport.addEventListener('pointerleave', function (e) {
+    if (e.pointerType === 'mouse') hovering = false;
+  });
+
+  /* ---- drag ---- */
+  viewport.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true;
+    inertia = 0;
+    startX = lastX = e.clientX;
+    startPos = x;
+    lastT = performance.now();
+    viewport.classList.add('is-dragging');
+    if (viewport.setPointerCapture) viewport.setPointerCapture(e.pointerId);
+  });
+
+  viewport.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    x = startPos + (e.clientX - startX);
+    wrap();
+
+    var now = performance.now();
+    var dt = (now - lastT) / 1000;
+    if (dt > 0) {
+      var instant = (e.clientX - lastX) / dt;
+      inertia = inertia * 0.6 + instant * 0.4;
+    }
+    lastX = e.clientX;
+    lastT = now;
+  });
+
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    viewport.classList.remove('is-dragging');
+    if (performance.now() - lastT > 100) inertia = 0; // held still before release
+    inertia = Math.max(-2500, Math.min(2500, inertia));
+  }
+  viewport.addEventListener('pointerup', endDrag);
+  viewport.addEventListener('pointercancel', endDrag);
+  viewport.addEventListener('dragstart', function (e) {
+    e.preventDefault();
+  });
+
+  /* ---- pause when off screen ---- */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+    }).observe(root);
+  }
+
+  /* ---- rebuild on resize ---- */
+  var resizeTimer = null;
+  function onResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(build, 120);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(onResize).observe(viewport);
+  else window.addEventListener('resize', onResize);
+
+  build();
+  requestAnimationFrame(function (t) {
+    lastFrame = t;
+    requestAnimationFrame(frame);
+  });
+})();
+
+/* =========================================================
+   5. Milestone Journey
+   - Desktop (>= 992px): 2026 is active by default. Hovering a card makes it
+     active (red bg, white text); moving the mouse away makes 2026 active again.
+   - Tablet / Mobile (<= 991.98px): Swiper slider, autoplay + infinite loop,
+     no dots, no arrows, no hover/active.
+   ========================================================= */
+(function () {
+  var root = document.querySelector('[data-milestones]');
+  if (!root) return;
+
+  var items = root.querySelectorAll('.ms-item');
+  var defaultItem = root.querySelector('.ms-item[data-default]');
+  var mq = window.matchMedia('(max-width: 991.98px)');
+  var swiper = null;
+
+  /* ---------- desktop hover ---------- */
+  function setActive(item) {
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.toggle('is-active', items[i] === item);
+    }
+  }
+
+  root.addEventListener('pointerover', function (e) {
+    if (mq.matches || e.pointerType === 'touch') return;
+    var item = e.target.closest('.ms-item');
+    setActive(item || defaultItem); // gaps / empty area => back to 2026
+  });
+  root.addEventListener('pointerleave', function (e) {
+    if (mq.matches || e.pointerType === 'touch') return;
+    setActive(defaultItem);
+  });
+
+  /* ---------- slider (tablet + mobile) ---------- */
+  function initSlider() {
+    swiper = new Swiper(root, {
+      slidesPerView: 1.45,
+      spaceBetween: 12,
+      loop: true,
+      speed: 700,
+      grabCursor: true,
+      autoplay: {
+        delay: 2500,
+        disableOnInteraction: false
+      },
+      breakpoints: {
+        576: { slidesPerView: 2.4, spaceBetween: 14 },
+        768: { slidesPerView: 3.2, spaceBetween: 16 }
+      }
+    });
+  }
+
+  function resetWrapperStyles() {
+    // Clear inline styles Swiper leaves on the container and wrapper
+    var wrapper = root.querySelector('.swiper-wrapper');
+    if (wrapper) {
+      wrapper.style.removeProperty('transform');
+      wrapper.style.removeProperty('transition-duration');
+      wrapper.style.removeProperty('will-change');
+      wrapper.style.removeProperty('cursor');
+      wrapper.style.removeProperty('width');
+      wrapper.style.removeProperty('height');
+    }
+    root.style.removeProperty('overflow');
+    root.style.removeProperty('cursor');
+
+    // Remove loop-cloned slides that Swiper injects (swiper-slide-duplicate)
+    var clones = root.querySelectorAll('.swiper-slide-duplicate');
+    clones.forEach(function (el) { el.remove(); });
+
+    // Clear inline styles Swiper sets on each real slide
+    var slides = root.querySelectorAll('.ms-item');
+    slides.forEach(function (el) {
+      el.style.removeProperty('width');
+      el.style.removeProperty('margin-right');
+      el.style.removeProperty('margin-left');
+      el.style.removeProperty('transition-duration');
+    });
+  }
+
+  function update() {
+    if (mq.matches) {
+      if (!swiper && typeof Swiper !== 'undefined') initSlider();
+    } else {
+      if (swiper) {
+        swiper.destroy(true, true);
+        swiper = null;
+        resetWrapperStyles();
+      }
+      setActive(defaultItem);
+    }
+  }
+
+  update();
+  if (mq.addEventListener) mq.addEventListener('change', update);
+  else mq.addListener(update);
+})();
+
+/* =========================================================
+   6. Our Degree Programs: tabs + one Swiper per tab
+   - slides per view: desktop 3 | tablet 2 | mobile 1.2 (peek)
+   - autoplay on, and after the last card it rewinds to the first
+   - indicators only appear when there are more cards than visible
+     (more than 3 on desktop, 2 on tablet, 1 on mobile)
+   - only the visible tab's slider autoplays
+   ========================================================= */
+(function () {
+  var tabs = document.querySelectorAll('.deg-tab');
+  var panes = document.querySelectorAll('.deg-pane');
+  if (!tabs.length || typeof Swiper === 'undefined') return;
+
+  var sliders = {}; // pane id -> Swiper
+
+  function createSlider(pane) {
+    var el = pane.querySelector('.deg-slider');
+    var pagination = pane.querySelector('.deg-pagination');
+    var slider = new Swiper(el, {
+      slidesPerView: 1.2,
+      spaceBetween: 12,
+      rewind: true, // last card -> back to first
+      grabCursor: true,
+      watchOverflow: true, // no overflow => locked, indicators hidden
+      autoplay: {
+        delay: 3500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: { el: pagination, clickable: true },
+      breakpoints: {
+        576: { slidesPerView: 1.7, spaceBetween: 14 },
+        768: { slidesPerView: 2, spaceBetween: 16 },
+        992: { slidesPerView: 3, spaceBetween: 20 }
+      }
+    });
+    return slider;
+  }
+
+  function showPane(id) {
+    panes.forEach(function (pane) {
+      var active = pane.id === id;
+      pane.hidden = !active;
+
+      var slider = sliders[pane.id];
+      if (!active) {
+        if (slider && slider.autoplay) slider.autoplay.stop();
+        return;
+      }
+
+      if (!slider) {
+        sliders[pane.id] = createSlider(pane);
+      } else {
+        slider.update();
+        slider.slideTo(0, 0);
+        if (slider.autoplay) slider.autoplay.start();
+      }
+    });
+  }
+
+  function activate(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('tabindex', on ? '0' : '-1');
+    });
+    showPane(tab.getAttribute('data-target'));
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () {
+      activate(tab);
+    });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+        activate(next);
+      }
+    });
+  });
+
+  // first tab
+  var first = document.querySelector('.deg-tab.is-active') || tabs[0];
+  activate(first);
+})();
+
+/* =========================================================
+   7. Placements / Top Recruiters
+   a) Phone video: muted autoplay loop, no controls; plays only while on screen
+   b) Mobile (<= 767.98px): logos become 2 marquee rows
+        - row 1 -> moves left, row 2 -> moves right (opposite directions)
+        - endless loop, no gap/break (no CSS keyframes)
+        - draggable with touch / mouse / pen (with a little inertia)
+        - pauses off screen, respects prefers-reduced-motion
+      Desktop / tablet: normal 4 column grid (marquee removed)
+   Markup: [data-recruiters] > .rec-grid (source cards) + [data-rec-marquee] (mount)
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var section = document.querySelector('[data-recruiters]');
+  if (!section) return;
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- a) video ---------- */
+  var video = section.querySelector('.rec-video');
+  if (video) {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.controls = false;
+    video.setAttribute('playsinline', '');
+
+    var playVideo = function () {
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { });
+    };
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) playVideo();
+            else video.pause();
+          });
+        },
+        { threshold: 0.25 }
+      ).observe(video);
+    } else {
+      playVideo();
+    }
+  }
+
+  /* ---------- b) mobile marquee ---------- */
+  var grid = section.querySelector('.rec-grid');
+  var mount = section.querySelector('[data-rec-marquee]');
+  if (!grid || !mount) return;
+
+  var mq = window.matchMedia('(max-width: 767.98px)');
+  var SPEED = 36; // px per second
+
+  var rows = [];
+  var raf = 0;
+  var last = 0;
+  var inView = true;
+  var viewObserver = null;
+  var sizeObserver = null;
+  var resizeTimer = null;
+
+  // animation.js ke hidden-state classes clones me na jaayein
+  function clean(node) {
+    node.className = node.className
+      .split(/\s+/)
+      .filter(function (c) {
+        return c && c.indexOf('ax') !== 0;
+      })
+      .join(' ');
+    node.removeAttribute('style');
+  }
+
+  function Row(dir, cards) {
+    var vp = document.createElement('div');
+    vp.className = 'rec-row';
+    var track = document.createElement('div');
+    track.className = 'rec-row__track';
+    var base = document.createElement('ul');
+    base.className = 'rec-set';
+
+    cards.forEach(function (card) {
+      var copy = card.cloneNode(true);
+      clean(copy);
+      base.appendChild(copy);
+    });
+
+    track.appendChild(base);
+    vp.appendChild(track);
+
+    this.vp = vp;
+    this.track = track;
+    this.base = base;
+    this.dir = dir; // -1 = left, 1 = right
+    this.x = 0;
+    this.setW = 0;
+    this.inertia = 0;
+    this.dragging = false;
+    this.startX = 0;
+    this.startPos = 0;
+    this.lastX = 0;
+    this.lastT = 0;
+
+    this.bind();
+  }
+
+  Row.prototype.wrap = function () {
+    if (this.setW <= 0) return;
+    this.x = this.x % this.setW;
+    if (this.x > 0) this.x -= this.setW;
+  };
+
+  // clone the set enough times so the row never shows an empty gap
+  Row.prototype.fill = function () {
+    var old = this.track.querySelectorAll('[data-clone]');
+    for (var i = 0; i < old.length; i++) old[i].remove();
+
+    this.setW = this.base.getBoundingClientRect().width;
+    if (!this.setW) return;
+
+    var copies = Math.ceil(this.vp.clientWidth / this.setW) + 1;
+    for (var c = 0; c < copies; c++) {
+      var clone = this.base.cloneNode(true);
+      clone.setAttribute('data-clone', '');
+      clone.setAttribute('aria-hidden', 'true');
+      this.track.appendChild(clone);
+    }
+    this.wrap();
+  };
+
+  Row.prototype.step = function (dt) {
+    if (!this.dragging) {
+      var auto = !reduceMotion && inView ? SPEED * this.dir : 0;
+      this.x += auto * dt;
+
+      if (Math.abs(this.inertia) > 1) {
+        this.x += this.inertia * dt;
+        this.inertia *= Math.pow(0.04, dt); // smooth slow-down
+      } else {
+        this.inertia = 0;
+      }
+      this.wrap();
+    }
+    this.track.style.transform = 'translate3d(' + this.x + 'px,0,0)';
+  };
+
+  Row.prototype.bind = function () {
+    var self = this;
+    var vp = this.vp;
+
+    vp.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      self.dragging = true;
+      self.inertia = 0;
+      self.startX = self.lastX = e.clientX;
+      self.startPos = self.x;
+      self.lastT = performance.now();
+      vp.classList.add('is-dragging');
+      if (vp.setPointerCapture) vp.setPointerCapture(e.pointerId);
+    });
+
+    vp.addEventListener('pointermove', function (e) {
+      if (!self.dragging) return;
+      self.x = self.startPos + (e.clientX - self.startX);
+      self.wrap();
+
+      var now = performance.now();
+      var dt = (now - self.lastT) / 1000;
+      if (dt > 0) {
+        var instant = (e.clientX - self.lastX) / dt;
+        self.inertia = self.inertia * 0.6 + instant * 0.4;
+      }
+      self.lastX = e.clientX;
+      self.lastT = now;
+    });
+
+    function endDrag() {
+      if (!self.dragging) return;
+      self.dragging = false;
+      vp.classList.remove('is-dragging');
+      if (performance.now() - self.lastT > 100) self.inertia = 0; // held still before release
+      self.inertia = Math.max(-2200, Math.min(2200, self.inertia));
+    }
+    vp.addEventListener('pointerup', endDrag);
+    vp.addEventListener('pointercancel', endDrag);
+    vp.addEventListener('dragstart', function (e) {
+      e.preventDefault();
+    });
+  };
+
+  function frame(now) {
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    for (var i = 0; i < rows.length; i++) rows[i].step(dt);
+    raf = requestAnimationFrame(frame);
+  }
+
+  function refill() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      rows.forEach(function (r) {
+        r.fill();
+      });
+    }, 120);
+  }
+
+  function start() {
+    if (rows.length) return;
+
+    var cards = Array.prototype.slice.call(grid.children);
+    if (!cards.length) return;
+    var half = Math.ceil(cards.length / 2);
+
+    mount.textContent = '';
+    rows = [new Row(-1, cards.slice(0, half)), new Row(1, cards.slice(half))];
+    rows.forEach(function (r) {
+      mount.appendChild(r.vp);
+      r.fill();
+    });
+
+    if ('IntersectionObserver' in window) {
+      viewObserver = new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+      });
+      viewObserver.observe(mount);
+    }
+    if ('ResizeObserver' in window) {
+      sizeObserver = new ResizeObserver(refill);
+      sizeObserver.observe(mount);
+    } else {
+      window.addEventListener('resize', refill);
+    }
+
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function stop() {
+    if (!rows.length) return;
+    cancelAnimationFrame(raf);
+    if (viewObserver) viewObserver.disconnect();
+    if (sizeObserver) sizeObserver.disconnect();
+    window.removeEventListener('resize', refill);
+    viewObserver = sizeObserver = null;
+    mount.textContent = '';
+    rows = [];
+  }
+
+  function update() {
+    if (mq.matches) start();
+    else stop();
+  }
+
+  update();
+  if (mq.addEventListener) mq.addEventListener('change', update);
+  else mq.addListener(update);
+})();
