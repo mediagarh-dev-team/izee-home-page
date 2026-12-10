@@ -5759,8 +5759,10 @@ select.enq-control option {
 .ps-modal__box {
   position: relative;
   z-index: 1;
-  width: 100%;
-  max-width: 400px;
+  /* Height-first sizing: fills up to 88vh, width follows 9:16 ratio */
+  height: min(88vh, 700px);
+  width: calc(min(88vh, 700px) * 9 / 16);
+  max-width: calc(100vw - 32px);
   transform: translateY(24px) scale(0.96);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -5773,7 +5775,7 @@ select.enq-control option {
 .ps-modal__frame-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 9 / 16;
+  height: 100%;
   border-radius: 16px;
   overflow: hidden;
   background: #000;
@@ -5788,29 +5790,37 @@ select.enq-control option {
   border: 0;
 }
 
+/* Close button: sits inside the top-right corner of the frame — always visible */
 .ps-modal__close {
   position: absolute;
-  top: -44px;
-  right: 0;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.55);
   color: #fff;
   cursor: pointer;
   transition:
     background 0.2s ease,
     transform 0.2s ease;
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.ps-modal__close svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
 }
 
 .ps-modal__close:hover {
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(0, 0, 0, 0.78);
   transform: scale(1.1);
 }
 
@@ -5821,13 +5831,8 @@ select.enq-control option {
 
 @media (max-width: 575.98px) {
   .ps-modal__box {
-    max-width: 92vw;
-  }
-  .ps-modal__close {
-    top: -40px;
-  }
-  .ps-modal__frame-wrap {
-    aspect-ratio: 8 / 10;
+    height: min(82vh, 600px);
+    width: calc(min(82vh, 600px) * 9 / 16);
   }
 }
 
