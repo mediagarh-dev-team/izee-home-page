@@ -1,11 +1,21 @@
-<?php
-/**
- * Template Name: IZee Custom Home
- * Description: Custom hand-coded home page — no Elementor
- */
+ï»¿<?php
+// Template Name: New Home
 
 get_header();
 ?>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link href="<?php echo get_template_directory_uri(); ?>/izee-home-page/css/style.css" rel="stylesheet" />
+
 
     <!-- ===================== HERO ===================== -->
     <section class="hero" id="home">
@@ -16,7 +26,7 @@ get_header();
           <div class="hero__media">
             <video
               class="hero__video hero__video--desktop"
-              data-src="https://izeeinstitutions.com//wp-content//uploads//2026//06//Welcome-to-IZee-Business-School.mp4"
+              data-src="https://izeeinstitutions.com//wp-content//uploads//2026/06//Welcome-to-IZee-Business-School.mp4"
               poster="assets/images/hero-desktop-poster.jpg"
               muted
               loop
@@ -1417,11 +1427,17 @@ get_header();
         <!-- order here = mobile order. Desktop places them with grid-area in the CSS -->
         <div class="impact-grid">
           <article class="impact-card impact-card--record">
-            <img
-              src="https://izeeinstitutions.com/wp-content/uploads/2026/11/Stat-_-Placement-Record-1.webp"
-              alt="IZee student with the highest placement record"
-              loading="lazy"
-            />
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="https://izeeinstitutions.com/wp-content/uploads/2026/12/Placement-Record.webp"
+              />
+              <img
+                src="https://izeeinstitutions.com/wp-content/uploads/2026/11/Stat-_-Placement-Record-1.webp"
+                alt="IZee student with the highest placement record"
+                loading="lazy"
+              />
+            </picture>
             <div class="impact-card__body">
               <span class="impact-card__chip">Placement Record</span>
               <div class="impact-card__foot">
@@ -1435,11 +1451,17 @@ get_header();
           </article>
 
           <article class="impact-card impact-card--highest">
-            <img
-              src="https://izeeinstitutions.com/wp-content/uploads/2026/11/Stat-_-Highest-CTC-1.webp"
-              alt="IZee students celebrating the highest CTC"
-              loading="lazy"
-            />
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="https://izeeinstitutions.com/wp-content/uploads/2026/12/Highest-CTC.webp"
+              />
+              <img
+                src="https://izeeinstitutions.com/wp-content/uploads/2026/11/Stat-_-Highest-CTC-1.webp"
+                alt="IZee students celebrating the highest CTC"
+                loading="lazy"
+              />
+            </picture>
             <div class="impact-card__body">
               <span class="impact-card__chip">Highest CTC</span>
               <div class="impact-card__foot">
@@ -1453,11 +1475,17 @@ get_header();
           </article>
 
           <article class="impact-card impact-card--average">
-            <img
-              src="https://izeeinstitutions.com/wp-content/uploads/2026/11/Stat-_-Average-CTC-1.webp"
-              alt="IZee placed students group photo"
-              loading="lazy"
-            />
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="https://izeeinstitutions.com/wp-content/uploads/2026/12/Average-CTC.webp"
+              />
+              <img
+                src="https://izeeinstitutions.com/wp-content/uploads/2026/11/Stat-_-Average-CTC-1.webp"
+                alt="IZee placed students group photo"
+                loading="lazy"
+              />
+            </picture>
             <div class="impact-card__body">
               <span class="impact-card__chip">Average CTC</span>
               <div class="impact-card__foot">
@@ -1471,11 +1499,17 @@ get_header();
           </article>
 
           <article class="impact-card impact-card--recruiters">
-            <img
-              src="https://izeeinstitutions.com/wp-content/uploads/2026/11/Stat-_-Recruiting-Companies-1.webp"
-              alt="IZee students with recruiting companies"
-              loading="lazy"
-            />
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="https://izeeinstitutions.com/wp-content/uploads/2026/12/Recruiting-Companies.webp"
+              />
+              <img
+                src="https://izeeinstitutions.com/wp-content/uploads/2026/11/Stat-_-Recruiting-Companies-1.webp"
+                alt="IZee students with recruiting companies"
+                loading="lazy"
+              />
+            </picture>
             <div class="impact-card__body">
               <span class="impact-card__chip">Recruiting Companies</span>
               <div class="impact-card__foot">
@@ -1489,11 +1523,17 @@ get_header();
           </article>
 
           <article class="impact-card impact-card--assistance">
-            <img
-              src="https://izeeinstitutions.com/wp-content/uploads/2026/11/Stat-_-Placement-Assistance-1.webp"
-              alt="IZee students in a placement session"
-              loading="lazy"
-            />
+            <picture>
+              <source
+                media="(max-width: 767px)"
+                srcset="https://izeeinstitutions.com/wp-content/uploads/2026/12/Placement-Assistance.webp"
+              />
+              <img
+                src="https://izeeinstitutions.com/wp-content/uploads/2026/11/Stat-_-Placement-Assistance-1.webp"
+                alt="IZee students in a placement session"
+                loading="lazy"
+              />
+            </picture>
             <div class="impact-card__body">
               <span class="impact-card__chip">Placement Assistance</span>
               <div class="impact-card__foot">
@@ -1836,17 +1876,12 @@ get_header();
                 <div class="ps-card__body">
                   <h3 class="ps-card__name">Kavya Kondamidi</h3>
                   <p class="ps-card__role">Analyst Operations | Valtree</p>
-                  <a
-                    href="https://www.youtube.com/shorts/mxWq_rTfhtc"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="ps-btn text-decoration-none"
-                  >
+                  <button type="button" class="ps-btn" data-video-id="mxWq_rTfhtc" data-video-name="Kavya Kondamidi">
                     <svg class="ps-btn__icon" viewBox="0 0 10 10" aria-hidden="true">
                       <path d="M1 0.5v9l8-4.5z" fill="currentColor" />
                     </svg>
                     Watch This Video
-                  </a>
+                  </button>
                 </div>
               </article>
 
@@ -1864,17 +1899,12 @@ get_header();
                 <div class="ps-card__body">
                   <h3 class="ps-card__name">Meghana M B</h3>
                   <p class="ps-card__role">Mathematics Teacher | K12</p>
-                  <a
-                    href="https://www.youtube.com/shorts/U3DL6nTcUzk"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="ps-btn text-decoration-none"
-                  >
+                  <button type="button" class="ps-btn" data-video-id="U3DL6nTcUzk" data-video-name="Meghana M B">
                     <svg class="ps-btn__icon" viewBox="0 0 10 10" aria-hidden="true">
                       <path d="M1 0.5v9l8-4.5z" fill="currentColor" />
                     </svg>
                     Watch This Video
-                  </a>
+                  </button>
                 </div>
               </article>
 
@@ -1892,19 +1922,12 @@ get_header();
                 <div class="ps-card__body">
                   <h3 class="ps-card__name">Suhail Muntazeer</h3>
                   <p class="ps-card__role">A Business Development Associate | K12</p>
-                  <a
-                    href="https://youtube.com/shorts/4T2W2EeSdtA?si=Kci28Hpncpm_P-f6"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="ps-btn text-decoration-none"
-                    data-bs-toggle="modal"
-                    data-bs-target="#psVideoModal"
-                  >
+                  <button type="button" class="ps-btn" data-video-id="4T2W2EeSdtA" data-video-name="Suhail Muntazeer">
                     <svg class="ps-btn__icon" viewBox="0 0 10 10" aria-hidden="true">
                       <path d="M1 0.5v9l8-4.5z" fill="currentColor" />
                     </svg>
                     Watch This Video
-                  </a>
+                  </button>
                 </div>
               </article>
 
@@ -1922,19 +1945,12 @@ get_header();
                 <div class="ps-card__body">
                   <h3 class="ps-card__name">Manisha</h3>
                   <p class="ps-card__role">Business Development Associate | K12</p>
-                  <a
-                    href="https://youtube.com/shorts/4I8VI1KrZ4U?si=hTOklDAf6c48paE2"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="ps-btn text-decoration-none"
-                    data-bs-toggle="modal"
-                    data-bs-target="#psVideoModal"
-                  >
+                  <button type="button" class="ps-btn" data-video-id="4I8VI1KrZ4U" data-video-name="Manisha">
                     <svg class="ps-btn__icon" viewBox="0 0 10 10" aria-hidden="true">
                       <path d="M1 0.5v9l8-4.5z" fill="currentColor" />
                     </svg>
                     Watch This Video
-                  </a>
+                  </button>
                 </div>
               </article>
 
@@ -1952,19 +1968,12 @@ get_header();
                 <div class="ps-card__body">
                   <h3 class="ps-card__name">Sanjana</h3>
                   <p class="ps-card__role">Mathematics Teacher | K12</p>
-                  <a
-                    href="https://youtube.com/shorts/CgrkfKuBInQ?si=9K_OWUaSb6hbdUvO"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="ps-btn text-decoration-none"
-                    data-bs-toggle="modal"
-                    data-bs-target="#psVideoModal"
-                  >
+                  <button type="button" class="ps-btn" data-video-id="CgrkfKuBInQ" data-video-name="Sanjana">
                     <svg class="ps-btn__icon" viewBox="0 0 10 10" aria-hidden="true">
                       <path d="M1 0.5v9l8-4.5z" fill="currentColor" />
                     </svg>
                     Watch This Video
-                  </a>
+                  </button>
                 </div>
               </article>
             </div>
@@ -1973,6 +1982,37 @@ get_header();
         </div>
       </div>
     </section>
+
+    <!-- ===================== PS VIDEO MODAL ===================== -->
+    <div class="ps-modal" id="psModal" role="dialog" aria-modal="true" aria-label="Placement story video">
+      <div class="ps-modal__backdrop"></div>
+      <div class="ps-modal__box">
+        <button class="ps-modal__close" id="psModalClose" aria-label="Close video">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="ps-modal__frame-wrap">
+          <iframe
+            id="psModalFrame"
+            class="ps-modal__iframe"
+            src=""
+            title="Placement story video"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
     <!-- ===================== LEADERSHIP & CORPORATE MASTERCLASS ===================== -->
     <section class="lm-section" id="leadership-masterclass">
       <div class="container">
@@ -2437,7 +2477,8 @@ get_header();
         <div class="deg__head">
           <h2 class="section-title">WHAT'S NEW AT IZee CAMPUS</h2>
         </div>
-        <div class=""></div>
+        <div class="">
+        <?php echo do_shortcode( '[instagram-feed feed=1]' ); ?></div>
       </div>
     </section>
 
@@ -3778,17 +3819,19 @@ get_header();
       </div>
     </section>
     <!-- Sticky enquire tab -->
-    <div class="enquire-tab">
-      <a
-        href="https://wa.me/917406996982"
-        class="enquire-tab__wa"
-        target="_blank"
-        rel="noopener"
-        aria-label="Chat on WhatsApp"
-      >
-        <i class="bi bi-whatsapp"></i>
-      </a>
-      <a href="#request-info" class="enquire-tab__text">Enquire Now</a>
-    </div>
+
+    <!-- NoPaperForms (Meritto) widget script -->
+    <script type="text/javascript">
+      var s = document.createElement('script');
+      s.type = 'text/javascript';
+      s.async = true;
+      s.src = 'https://widgets.in6.nopaperforms.com/emwgts.js';
+      document.body.appendChild(s);
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="<?php echo get_template_directory_uri(); ?>/izee-home-page/js/main.js"></script>
+    <script src="<?php echo get_template_directory_uri(); ?>/izee-home-page/js/animation.js"></script>
 
 <?php get_footer(); ?>
+

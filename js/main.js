@@ -835,63 +835,76 @@
 })();
 
 /* =========================================================
-   9. Testimonials — mobile slider dots
+   9. Testimonials — desktop grid, mobile Swiper infinite loop
    ========================================================= */
 (function () {
-  function initTestimonialDots() {
-    var track = document.getElementById('testiTrack');
-    var dotsWrap = document.getElementById('testiDots');
-    if (!track || !dotsWrap) return;
+  var el = document.querySelector('.testimonials__track');
+  if (!el || typeof Swiper === 'undefined') return;
 
-    var cards = track.querySelectorAll('.testi-card');
-    var dots = [];
+  var mq = window.matchMedia('(max-width: 991.98px)');
+  var swiper = null;
 
-    cards.forEach(function (card, i) {
-      var dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'testimonials__dot' + (i === 0 ? ' is-active' : '');
-      dot.setAttribute('aria-label', 'Show testimonial ' + (i + 1));
-      dot.addEventListener('click', function () {
-        track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
-      });
-      dotsWrap.appendChild(dot);
-      dots.push(dot);
+  function initSlider() {
+    swiper = new Swiper(el, {
+      slidesPerView: 1.1,
+      spaceBetween: 14,
+      loop: true,
+      grabCursor: true,
+      autoplay: {
+        delay: 3500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true
+      },
+      pagination: {
+        el: document.getElementById('testiDots'),
+        clickable: true,
+        bulletClass: 'testimonials__dot',
+        bulletActiveClass: 'is-active',
+        renderBullet: function (index, className) {
+          return '<span class="' + className + '"></span>';
+        }
+      },
+      breakpoints: {
+        576: { slidesPerView: 1.6, spaceBetween: 16 },
+        768: { slidesPerView: 2.1, spaceBetween: 18 }
+      }
     });
+  }
 
-    var ticking = false;
-    function updateActive() {
-      var scrollLeft = track.scrollLeft;
-      var active = 0;
-      var minDist = Infinity;
+  function resetStyles() {
+    ['swiper-initialized', 'swiper-horizontal', 'swiper-pointer-events',
+      'swiper-backface-hidden'].forEach(function (cls) { el.classList.remove(cls); });
+    el.removeAttribute('style');
+    var wrapper = el.querySelector('.swiper-wrapper');
+    if (wrapper) wrapper.removeAttribute('style');
+    el.querySelectorAll('.swiper-slide-duplicate').forEach(function (n) { n.remove(); });
+    el.querySelectorAll('.testi-card').forEach(function (n) {
+      n.removeAttribute('style');
+      n.classList.remove('swiper-slide-active', 'swiper-slide-next',
+        'swiper-slide-prev', 'swiper-slide-visible');
+    });
+    // dots hide
+    var dots = document.getElementById('testiDots');
+    if (dots) dots.innerHTML = '';
+  }
 
-      if (scrollLeft + track.clientWidth >= track.scrollWidth - 4) {
-        active = cards.length - 1;
-      } else {
-        cards.forEach(function (card, i) {
-          var dist = Math.abs(card.offsetLeft - track.offsetLeft - scrollLeft);
-          if (dist < minDist) { minDist = dist; active = i; }
+  function update() {
+    if (mq.matches) {
+      if (!swiper) initSlider();
+    } else {
+      if (swiper) {
+        swiper.destroy(true, true);
+        swiper = null;
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () { resetStyles(); });
         });
       }
-
-      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === active); });
-      ticking = false;
     }
-
-    track.addEventListener('scroll', function () {
-      if (!ticking) {
-        window.requestAnimationFrame(updateActive);
-        ticking = true;
-      }
-    }, { passive: true });
-
-    window.addEventListener('resize', updateActive);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTestimonialDots);
-  } else {
-    initTestimonialDots();
-  }
+  update();
+  if (mq.addEventListener) mq.addEventListener('change', update);
+  else mq.addListener(update);
 })();
 
 /* =========================================================
@@ -1294,16 +1307,46 @@
     if (!ticking) { ticking = true; requestAnimationFrame(updateDots); }
   }, { passive: true });
 
-  /* ---------- 3. Video modal (loads iframe only when opened) ---------- */
-  var modal = document.getElementById('psVideoModal');
-  var frame = document.getElementById('psVideoFrame');
+  /* ---------- 3. Custom video modal ---------- */
+  var modal = document.getElementById('psModal');
+  var frame = document.getElementById('psModalFrame');
+  var closeBtn = document.getElementById('psModalClose');
+  var backdrop = modal ? modal.querySelector('.ps-modal__backdrop') : null;
   if (!modal || !frame) return;
 
-  modal.addEventListener('show.bs.modal', function (ev) {
-    var src = ev.relatedTarget && ev.relatedTarget.getAttribute('data-video');
-    if (src) frame.src = src + (src.indexOf('?') > -1 ? '&' : '?') + 'autoplay=1&rel=0';
+  function openModal(videoId) {
+    // YouTube embed — shorts bhi embed URL se chalte hain
+    frame.src = 'https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0&playsinline=1';
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    closeBtn && closeBtn.focus();
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    // Iframe src clear karo — video band ho jaaye
+    setTimeout(function () { frame.src = ''; }, 300); // transition ke baad
+    document.body.style.overflow = '';
+  }
+
+  // Har "Watch This Video" button par listener
+  section.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-video-id]');
+    if (!btn) return;
+    e.preventDefault();
+    openModal(btn.getAttribute('data-video-id'));
   });
-  modal.addEventListener('hidden.bs.modal', function () {
-    frame.src = '';
+
+  // Close button
+  closeBtn && closeBtn.addEventListener('click', closeModal);
+
+  // Backdrop click se close
+  backdrop && backdrop.addEventListener('click', closeModal);
+
+  // ESC key se close
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
   });
 })();
