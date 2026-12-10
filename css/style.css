@@ -68,6 +68,9 @@ section {
   max-width: 1352px;
 }
 
+.hero {
+  padding-top: 50px !important;
+}
 /* =========================================================
    4. HERO
    ========================================================= */
@@ -1458,7 +1461,7 @@ select.enq-control option {
    10. MILESTONE JOURNEY
    ========================================================= */
 .journey {
-  padding: 80px 0 100px;
+  padding: 80px 0 64px;
   background: #fff;
 }
 
@@ -1773,7 +1776,7 @@ select.enq-control option {
 .deg {
   border-top: 1px solid rgba(0, 0, 0, 0.1);
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-  padding: 80px 0 100px;
+  padding: 80px 0 80px;
   background: #fff;
 }
 
@@ -2159,7 +2162,7 @@ select.enq-control option {
 }
 
 .cta-btn--primary {
-  background: linear-gradient(180deg, #e0121a 0%, #a4090e 100%);
+  background: #b3070c;
   color: #fff;
 }
 
@@ -2224,7 +2227,7 @@ select.enq-control option {
    14. IZEE IMPACT
    ========================================================= */
 .impact {
-  padding: 80px 0 100px;
+  padding: 80px 0 80px;
   background: #fff;
   border-top: 1px solid #ececec;
 }
@@ -2503,9 +2506,9 @@ select.enq-control option {
   display: block;
   width: auto;
   height: auto;
-  max-width: 78%;
-  max-height: 56px;
-  object-fit: contain;
+  max-width: 58%;
+  max-height: 53px;
+  object-fit: cover;
   transition: transform 0.4s ease;
   pointer-events: none;
 }
@@ -2934,6 +2937,9 @@ select.enq-control option {
 /* ---- Tablet 991.98px ---- */
 @media (max-width: 991.98px) {
   /* Hero */
+  .hero {
+    padding-top: 16px !important;
+  }
   .hero__card {
     min-height: 100vh;
   }
@@ -2949,6 +2955,9 @@ select.enq-control option {
 
   .hero__badge {
     margin-bottom: 20px;
+  }
+  .hero__badge img {
+    max-width: 244px;
   }
 
   .hero__nurture {
@@ -3388,7 +3397,7 @@ select.enq-control option {
   }
 
   .insta-post-section {
-    padding: 64px 0 64px;
+    padding: 24px 0 24px;
   }
 }
 
@@ -3409,7 +3418,7 @@ select.enq-control option {
     position: relative;
     inset: auto;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1 / 0.8;
   }
 
   .hero__video--desktop {
@@ -3426,17 +3435,17 @@ select.enq-control option {
 
   .hero__overlay--mobile {
     display: block;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.02) 50%, #080505 100%);
     inset: unset;
-    bottom: -8px;
-    height: 160px;
-    width: 200%;
+    bottom: -4px;
+    height: 100%;
+    width: 100%;
     left: 50%;
     transform: translateX(-50%);
-    background: radial-gradient(100% 51.99% at 48.5% 0%, rgba(0, 0, 0, 0) 50%, #080505 100%);
   }
 
   .hero__content {
-    margin-top: -48px;
+    margin-top: -28px;
     padding: 0 20px 24px;
   }
 
@@ -3600,7 +3609,7 @@ select.enq-control option {
 
   /* Edge */
   .edge {
-    padding: 48px 0 56px;
+    padding: 48px 0 24px;
   }
 
   .edge__head {
@@ -3726,7 +3735,7 @@ select.enq-control option {
 
   /* Milestone */
   .journey {
-    padding: 48px 0 56px;
+    padding: 48px 0 24px;
   }
 
   .journey__lead {
@@ -3921,7 +3930,7 @@ select.enq-control option {
 
   /* Impact */
   .impact {
-    padding: 48px 0 56px;
+    padding: 48px 0 24px;
   }
 
   .impact__head {
@@ -4422,7 +4431,7 @@ select.enq-control option {
 
 .btn-hero--primary {
   color: #fff;
-  background: linear-gradient(180deg, var(--izee-red) 0%, var(--izee-red-dark) 100%);
+  background: #b3070c;
   border: 1px solid #d81b25;
   box-shadow: 0 8px 24px -8px rgba(200, 16, 26, 0.6);
 }
@@ -5738,6 +5747,7 @@ select.enq-control option {
   padding-bottom: 16px;
   font-size: clamp(1.25rem, 2.8vw, 2.25rem);
   font-weight: 500;
+  max-width: 480px;
 }
 
 .visionaries__title {
@@ -6013,7 +6023,7 @@ select.enq-control option {
   .media-cov,
   .testimonials,
   .life-izee {
-    padding: 60px 0;
+    padding: 34px 0;
   }
 
   .gap-30,
