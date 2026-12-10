@@ -364,7 +364,7 @@
   root.addEventListener('pointerover', function (e) {
     if (mq.matches || e.pointerType === 'touch') return;
     var item = e.target.closest('.ms-item');
-    setActive(item || defaultItem); // gaps / empty area => back to 2026
+    setActive(item || defaultItem);
   });
   root.addEventListener('pointerleave', function (e) {
     if (mq.matches || e.pointerType === 'touch') return;
@@ -391,31 +391,40 @@
   }
 
   function resetWrapperStyles() {
-    // Clear inline styles Swiper leaves on the container and wrapper
+    // 1. Swiper-added classes root se hatao
+    ['swiper-initialized', 'swiper-horizontal', 'swiper-vertical',
+      'swiper-pointer-events', 'swiper-free-mode', 'swiper-backface-hidden'
+    ].forEach(function (cls) { root.classList.remove(cls); });
+
+    // 2. Root inline styles clear
+    root.removeAttribute('style');
+
+    // 3. Wrapper — removeAttribute taaki CSS display:grid wapas aaye
     var wrapper = root.querySelector('.swiper-wrapper');
     if (wrapper) {
-      wrapper.style.removeProperty('transform');
-      wrapper.style.removeProperty('transition-duration');
-      wrapper.style.removeProperty('will-change');
-      wrapper.style.removeProperty('cursor');
-      wrapper.style.removeProperty('width');
-      wrapper.style.removeProperty('height');
+      wrapper.removeAttribute('style');
     }
-    root.style.removeProperty('overflow');
-    root.style.removeProperty('cursor');
 
-    // Remove loop-cloned slides that Swiper injects (swiper-slide-duplicate)
-    var clones = root.querySelectorAll('.swiper-slide-duplicate');
-    clones.forEach(function (el) { el.remove(); });
+    // 4. Loop-cloned duplicate slides remove
+    root.querySelectorAll('.swiper-slide-duplicate').forEach(function (el) { el.remove(); });
 
-    // Clear inline styles Swiper sets on each real slide
-    var slides = root.querySelectorAll('.ms-item');
-    slides.forEach(function (el) {
-      el.style.removeProperty('width');
-      el.style.removeProperty('margin-right');
-      el.style.removeProperty('margin-left');
-      el.style.removeProperty('transition-duration');
+    // 5. Real slides — inline styles + state classes clear
+    root.querySelectorAll('.ms-item').forEach(function (el) {
+      el.removeAttribute('style');
+      el.classList.remove(
+        'swiper-slide-active', 'swiper-slide-next', 'swiper-slide-prev',
+        'swiper-slide-visible', 'swiper-slide-fully-visible',
+        'swiper-slide-duplicate-active', 'swiper-slide-duplicate-next',
+        'swiper-slide-duplicate-prev'
+      );
+      el.removeAttribute('aria-hidden');
+      el.removeAttribute('inert');
+      el.removeAttribute('role');
+      el.removeAttribute('tabindex');
     });
+
+    // 6. Force reflow
+    void root.offsetHeight;
   }
 
   function update() {
@@ -425,7 +434,13 @@
       if (swiper) {
         swiper.destroy(true, true);
         swiper = null;
-        resetWrapperStyles();
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            resetWrapperStyles();
+            setActive(defaultItem);
+          });
+        });
+        return;
       }
       setActive(defaultItem);
     }

@@ -1486,7 +1486,7 @@ select.enq-control option {
 }
 
 .ms-slider .swiper-wrapper {
-  display: grid;
+  display: grid !important;
   grid-template-columns: repeat(8, 1fr);
   grid-template-rows: auto 80px auto;
   column-gap: 27px;
@@ -1775,6 +1775,10 @@ select.enq-control option {
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   padding: 80px 0 100px;
   background: #fff;
+}
+
+.insta-post-section {
+  padding: 64px 0 64px;
 }
 
 .deg__head {
@@ -3148,7 +3152,7 @@ select.enq-control option {
   }
 
   .ms-slider .swiper-wrapper {
-    display: flex;
+    display: flex !important;
     align-items: stretch;
     column-gap: 0;
   }
@@ -3381,6 +3385,10 @@ select.enq-control option {
   .rec__media {
     width: min(100%, 300px);
     margin-inline: auto;
+  }
+
+  .insta-post-section {
+    padding: 64px 0 64px;
   }
 }
 
