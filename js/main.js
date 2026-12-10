@@ -457,9 +457,9 @@
     var slider = new Swiper(el, {
       slidesPerView: 1.2,
       spaceBetween: 12,
-      rewind: true, // last card -> back to first
+      loop: true,          // mobile: infinite loop, last card chipakna band
       grabCursor: true,
-      watchOverflow: true, // no overflow => locked, indicators hidden
+      watchOverflow: true,
       autoplay: {
         delay: 3500,
         disableOnInteraction: false,
@@ -469,7 +469,7 @@
       breakpoints: {
         576: { slidesPerView: 1.7, spaceBetween: 14 },
         768: { slidesPerView: 2, spaceBetween: 16 },
-        992: { slidesPerView: 3, spaceBetween: 20 }
+        992: { slidesPerView: 3, spaceBetween: 20, loop: false, rewind: true }
       }
     });
     return slider;

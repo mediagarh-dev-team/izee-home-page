@@ -404,7 +404,9 @@ section {
    ========================================================= */
 .story-exp {
   padding: 80px 0;
-  background: #fff url('https://izeeinstitutions.com/wp-content/uploads/2026/12/Section-_-IZee-Story-Experience-scaled.webp') center / cover no-repeat;
+  background: #fff
+    url('https://izeeinstitutions.com/wp-content/uploads/2026/12/Section-_-IZee-Story-Experience-scaled.webp') center /
+    cover no-repeat;
   overflow: hidden;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
@@ -700,10 +702,12 @@ section {
 .exp-card__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg,
-      rgba(20, 40, 252, 0) 0%,
-      rgba(20, 40, 252, 0.45) 37%,
-      rgba(255, 0, 40, 0.88) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(20, 40, 252, 0) 0%,
+    rgba(20, 40, 252, 0.45) 37%,
+    rgba(255, 0, 40, 0.88) 100%
+  );
 }
 
 .exp-card__body {
@@ -2035,7 +2039,7 @@ select.enq-control option {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 2px;
   margin-top: 8px;
 }
 
@@ -2305,10 +2309,12 @@ select.enq-control option {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: linear-gradient(180deg,
-      rgba(179, 7, 12, 0.45) 0%,
-      rgba(179, 7, 12, 0.7) 50%,
-      rgba(179, 7, 12, 0.95) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(179, 7, 12, 0.45) 0%,
+    rgba(179, 7, 12, 0.7) 50%,
+    rgba(179, 7, 12, 0.95) 100%
+  );
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.45s ease;
@@ -2555,7 +2561,6 @@ select.enq-control option {
    HOVER EFFECTS — merged (hover-capable devices only)
    ========================================================= */
 @media (hover: hover) {
-
   /* Experience cards */
   .exp-card:hover {
     transform: translateY(-8px);
@@ -2642,7 +2647,7 @@ select.enq-control option {
   .deg-card:hover {
     transform: translateY(-6px);
     border-color: rgba(164, 9, 14, 0.35);
-    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 36px rgba(0, 0, 0, 0.1);
   }
 
   .deg-card:hover .deg-card__media img {
@@ -2715,7 +2720,6 @@ select.enq-control option {
 
 /* ---- Laptop 1199.98px ---- */
 @media (max-width: 1199.98px) {
-
   /* Hero */
   .hero__title {
     font-size: 44px;
@@ -2925,7 +2929,6 @@ select.enq-control option {
 
 /* ---- Tablet 991.98px ---- */
 @media (max-width: 991.98px) {
-
   /* Hero */
   .hero__card {
     min-height: 100vh;
@@ -3383,7 +3386,6 @@ select.enq-control option {
 
 /* ---- Mobile 767.98px ---- */
 @media (max-width: 767.98px) {
-
   /* Enquire Tab */
   .enquire-tab {
     display: flex;
@@ -4018,7 +4020,6 @@ select.enq-control option {
 
 /* ---- Small mobile 575.98px ---- */
 @media (max-width: 575.98px) {
-
   /* Hero */
   .hero__title {
     font-size: 28px;
@@ -4131,7 +4132,6 @@ select.enq-control option {
    REDUCED MOTION
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
-
   /* Hero */
   .btn-hero,
   .btn-hero i,
@@ -4489,7 +4489,6 @@ select.enq-control option {
 }
 
 @keyframes imgFloat {
-
   0%,
   100% {
     transform: translateY(0);
@@ -5997,7 +5996,6 @@ select.enq-control option {
 
 /* Tablet + mobile: swipe slider */
 @media (max-width: 991.98px) {
-
   .ps-section,
   .lm-section,
   .value-programs,
@@ -6067,7 +6065,6 @@ select.enq-control option {
 }
 
 @media (max-width: 575.98px) {
-
   .ps-title,
   .lm-section__title,
   .value-programs__title,
@@ -6112,7 +6109,6 @@ select.enq-control option {
 
 /* Accessibility: reduce motion */
 @media (prefers-reduced-motion: reduce) {
-
   [data-ps='head'],
   [data-ps='cards'] .ps-card {
     opacity: 1 !important;
