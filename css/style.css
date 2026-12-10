@@ -4743,13 +4743,11 @@ select.enq-control option {
 
 /* ---------- Stage ---------- */
 .life-stage {
-  --card-w: 300px;
-  --card-gap: 34px;
+  --card-w: clamp(170px, 17vw, 320px);
   position: relative;
   width: 100%;
-  height: 600px;
-  perspective: 1400px;
-  perspective-origin: 50% 40%;
+  height: calc(var(--card-w) * 1.95 + 60px);
+  overflow: hidden;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
@@ -4771,11 +4769,10 @@ select.enq-control option {
   aspect-ratio: 3 / 4;
   margin: 0 0 0 calc(var(--card-w) / -2);
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: calc(var(--card-w) * 0.055);
   background: #1b1b1b;
   box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.8);
   will-change: transform;
-  backface-visibility: hidden;
   visibility: hidden;
 }
 
@@ -6270,7 +6267,7 @@ select.enq-control option {
   }
 
   .life-stage {
-    height: 500px;
+    height: 350px;
   }
 
   .life-card {
