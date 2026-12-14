@@ -1,0 +1,1253 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IZee - Header</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --izee-red: #b3070d;
+            --izee-red-dark: #7c0308;
+            --izee-black: #0b0b0b;
+            --izee-cream: #fdf4e8;
+            --header-font: 'Poppins', sans-serif;
+        }
+
+        .site-header {
+            position: relative;
+            z-index: 1030;
+        }
+
+        .site-header a {
+            text-decoration: none;
+        }
+
+        .site-header ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* ---------- Buttons ---------- */
+        .btn-red {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--izee-red);
+            color: #fff;
+            border: 0;
+            border-radius: 4px;
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.4;
+            white-space: nowrap;
+            text-decoration: none;
+        }
+
+        .btn-red:hover {
+            background: var(--izee-red-dark);
+            color: #fff;
+        }
+
+        /* ---------- Top bar ---------- */
+        .top-bar {
+            height: 36px;
+            background: var(--izee-cream);
+            font-size: 13px;
+            color: #1d1d1d;
+        }
+
+        .admission-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--izee-red);
+            flex: none;
+        }
+
+        .top-link {
+            color: #1d1d1d;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .top-link i {
+            color: var(--izee-red);
+            font-size: 14px;
+        }
+
+        .top-link:hover {
+            color: var(--izee-red);
+        }
+
+        /* ---------- Logo bar ---------- */
+        .middle-bar {
+            height: 80px;
+            background: var(--izee-black);
+            color: #fff;
+        }
+
+        .logo img {
+            display: block;
+            height: 52px;
+            width: auto;
+        }
+
+        .logo-text {
+            display: block;
+            color: #fff;
+            font: 700 34px/1 Georgia, serif;
+        }
+
+        .logo-text small {
+            display: block;
+            font: 500 10px/1.4 var(--header-font);
+            letter-spacing: 2px;
+            color: #ccc;
+        }
+
+        .utility-links {
+            align-items: center;
+        }
+
+        .utility-links li+li {
+            border-left: 1px solid #444;
+        }
+
+        .utility-links a {
+            display: block;
+            color: #fff;
+            font-size: 13px;
+            padding: 0 14px;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .utility-links a:hover {
+            color: #ff6b70;
+        }
+
+        .hotline {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.08);
+            padding: 7px 14px 7px 9px;
+        }
+
+        .hotline:hover {
+            color: #fff;
+            border-color: #666;
+        }
+
+        .hotline-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e30b13;
+            display: grid;
+            place-items: center;
+            flex: none;
+        }
+
+        .hotline-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
+        }
+
+        .hotline-text small {
+            font-size: 10px;
+            color: #bbb;
+        }
+
+        .hotline-text strong {
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: .6px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: 0;
+            color: #fff;
+            font-size: 18px;
+            padding: 4px 6px;
+            line-height: 1;
+        }
+
+        .search-panel {
+            background: #161616;
+        }
+
+        /* ---------- Desktop menu ---------- */
+        .main-nav {
+            background: var(--izee-red);
+        }
+
+        .nav-list {
+            display: flex;
+            height: 46px;
+        }
+
+        .nav-entry {
+            flex: 1 1 auto;
+            display: flex;
+        }
+
+        .nav-entry+.nav-entry {
+            border-left: 1px solid rgba(255, 255, 255, .18);
+        }
+
+        .nav-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background: transparent;
+            border: 0;
+            padding: 0 8px;
+            color: #fff;
+            font: 500 14px var(--header-font);
+            white-space: nowrap;
+        }
+
+        .nav-btn i {
+            font-size: 9px;
+            transition: transform .2s;
+        }
+
+        .nav-btn:hover,
+        .has-mega.is-open>.nav-btn {
+            background: var(--izee-red-dark);
+            color: #fff;
+        }
+
+        .has-mega.is-open>.nav-btn i {
+            transform: rotate(180deg);
+        }
+
+        /* ---------- Mega menu ---------- */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: calc(var(--bs-gutter-x, 1.5rem) * .5);
+            right: calc(var(--bs-gutter-x, 1.5rem) * .5);
+            display: grid;
+            grid-template-columns: 1fr 1.45fr 1.1fr 1.8fr;
+            gap: 28px;
+            padding: 28px 30px 32px;
+            background: #fff;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity .2s, transform .2s, visibility .2s;
+        }
+
+        .has-mega.is-open .mega-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+
+        .mega-col h6 {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0 0 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e4e4e4;
+            color: var(--izee-red);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .mega-col h6::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--izee-red);
+            flex: none;
+        }
+
+        .mega-col a {
+            display: block;
+            padding: 10px;
+            color: #8c1418;
+            font-size: 14px;
+            border-radius: 6px;
+            transition: background .2s, transform .2s;
+        }
+
+        .mega-col a:hover,
+        .mega-col a:focus-visible {
+            background: #fdf0f0;
+            color: var(--izee-red);
+            transform: translateX(3px);
+        }
+
+        /* Highlight card */
+        .mega-card {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            min-height: 345px;
+            overflow: hidden;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #7a5a48, #2a1c18);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .2);
+        }
+
+        .mega-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s;
+        }
+
+        .mega-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .mega-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(15, 5, 5, .92) 10%, rgba(15, 5, 5, .55) 40%, transparent 68%);
+        }
+
+        .mega-card:hover {
+            color: #fff;
+        }
+
+        .mega-card-body {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 22px;
+        }
+
+        .mega-card .eyebrow {
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            opacity: .75;
+        }
+
+        .mega-card .title {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .mega-card .text {
+            font-size: 12px;
+            opacity: .75;
+        }
+
+        .mega-card .more {
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* ---------- Explore Programs (4 columns) ---------- */
+        .mega-menu.mega-programs {
+            grid-template-columns: 1fr 1.05fr 1.18fr .95fr;
+            gap: 20px;
+        }
+
+        .mega-programs .mega-col h6 {
+            font-size: 15px;
+            min-height: 34px;
+        }
+
+        /* chhoti screen par heading normal text ki tarah wrap ho */
+        .mega-programs .mega-col h6 {
+            display: block;
+            padding-left: 16px;
+            text-indent: -16px;
+        }
+
+        .mega-programs .mega-col h6::before {
+            display: inline-block;
+            margin-right: 9px;
+            vertical-align: middle;
+            text-indent: 0;
+        }
+
+        .mega-col h6 span {
+            font-weight: 400;
+        }
+
+        /* ---------- Small dropdown: Admissions, Campus, Gallery ---------- */
+        .has-drop {
+            position: relative;
+        }
+
+        .drop-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 290px;
+            padding: 20px 14px 18px;
+            background: #fff;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, .18);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: opacity .2s, transform .2s, visibility .2s;
+        }
+
+        .drop-end .drop-menu {
+            left: auto;
+            right: 0;
+        }
+
+        .has-mega.is-open .drop-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+
+        .drop-menu .mega-col+.mega-col {
+            margin-top: 14px;
+        }
+
+        /* ---------- Mobile offcanvas ---------- */
+        .mobile-menu.offcanvas {
+            --bs-offcanvas-width: min(600px, 100vw);
+            --bs-offcanvas-bg: #0d0b0b;
+            --bs-offcanvas-color: #fff;
+            border: 0;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+        }
+
+        .mobile-menu .offcanvas-header {
+            justify-content: space-between;
+            padding: 14px 18px;
+            border-bottom: 1px solid #2a2525;
+        }
+
+        .mobile-menu .logo img {
+            height: 40px;
+        }
+
+        .m-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid #3a3434;
+            background: transparent;
+            color: #fff;
+        }
+
+        .mobile-menu .offcanvas-body {
+            padding: 0;
+        }
+
+        .m-link {
+            display: flex;
+            width: 100%;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 18px;
+            border: 0;
+            border-bottom: 1px solid #2a2525;
+            background: transparent;
+            color: #fff;
+            font: 500 14px var(--header-font);
+            text-align: left;
+        }
+
+        .m-link:hover {
+            color: #fff;
+        }
+
+        .m-link i {
+            font-size: 12px;
+            transition: transform .2s;
+        }
+
+        .m-item .m-link:not(.collapsed) {
+            color: #ff3b43;
+        }
+
+        .m-item .m-link:not(.collapsed) i {
+            transform: rotate(180deg);
+        }
+
+        .m-sub {
+            padding: 4px 18px 14px 26px;
+            background: #1a1515;
+            border-bottom: 1px solid #2a2525;
+        }
+
+        .m-sub h6 {
+            margin: 14px 0 6px;
+            color: #ff6b70;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .m-sub a {
+            display: block;
+            padding: 6px 0;
+            color: #e8e2e2;
+            font-size: 13px;
+        }
+
+        .m-sub a:hover {
+            color: #ff6b70;
+        }
+
+        .m-extra {
+            padding: 18px;
+        }
+
+        .m-college {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background: var(--izee-red);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .m-college:hover {
+            color: #fff;
+            background: var(--izee-red-dark);
+        }
+
+        .m-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .m-chips a {
+            padding: 6px 13px;
+            border: 1px solid #3a3434;
+            border-radius: 50px;
+            color: #e8e2e2;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .m-footer {
+            padding: 14px 18px 18px;
+            border-top: 1px solid #2a2525;
+        }
+
+        .m-hotline {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            color: #fff;
+        }
+
+        .m-hotline:hover {
+            color: #fff;
+        }
+
+        .m-action {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 8px;
+            border: 1px solid #4a4343;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .m-action:hover {
+            color: #fff;
+            border-color: #fff;
+        }
+
+        .m-action.primary {
+            background: var(--izee-red);
+            border-color: var(--izee-red);
+        }
+
+        /* ---------- Responsive ---------- */
+        /* Laptop: tighter spacing so everything stays on one line */
+        @media (min-width: 992px) and (max-width: 1399.98px) {
+            .utility-links a {
+                font-size: 12px;
+                padding: 0 9px;
+            }
+
+            .nav-btn {
+                font-size: 13.5px;
+                gap: 5px;
+                padding: 0 6px;
+            }
+
+            .mega-menu {
+                gap: 18px;
+                padding: 24px 22px 28px;
+            }
+
+            .mega-col a {
+                font-size: 13px;
+                padding: 9px 8px;
+            }
+        }
+
+        /* Small laptop / tablet landscape */
+        @media (min-width: 992px) and (max-width: 1199.98px) {
+            .logo img {
+                height: 40px;
+            }
+
+            .logo-text {
+                font-size: 28px;
+            }
+
+            .utility-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                row-gap: 8px;
+                max-width: 360px;
+            }
+
+            .utility-links li:nth-child(3) {
+                border-left: 0;
+            }
+
+            .hotline-text small {
+                display: none;
+            }
+
+            .nav-btn {
+                font-size: 13px;
+                padding: 0 4px;
+            }
+
+            .drop-menu {
+                width: 250px;
+            }
+
+            .mega-menu {
+                grid-template-columns: 1fr 1.3fr 1.1fr 1.3fr;
+                gap: 12px;
+                padding: 20px 14px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 575.98px) {
+            .top-bar {
+                font-size: 12px;
+            }
+
+            .admission-note {
+                gap: 6px;
+            }
+
+            .btn-red {
+                font-size: 11px;
+                padding: 4px 8px;
+            }
+
+            .middle-bar {
+                height: 68px;
+            }
+
+            .logo img {
+                height: 40px;
+            }
+
+            .logo-text {
+                font-size: 28px;
+            }
+
+            .hotline {
+                padding: 0;
+                border: 0;
+                background: none;
+            }
+
+            .hotline .hotline-text {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <!-- ========== TOP BAR ========== -->
+        <div class="top-bar">
+            <div class="container d-flex align-items-center justify-content-between h-100">
+                <div class="d-flex align-items-center gap-2 gap-sm-3">
+                    <span class="admission-note"><span class="dot"></span>Application Open for 2027 Batch</span>
+                    <a href="#" class="btn-red">REGISTER NOW</a>
+                </div>
+                <div class="d-none d-lg-flex align-items-center gap-4">
+                    <a href="https://izeeedu.com/" target="_blank" rel="noopener noreferrer" class="btn-red">IZEE
+                        COLLEGE OF ENGINEERING <i class="bi bi-arrow-up-right"></i></a>
+                    <a href="https://wa.me/917406996982" target="_blank" rel="noopener noreferrer"
+                        class=" top-link fw-medium"><i class="bi bi-chat-left"></i>
+                        Chat With
+                        Us</a>
+                    <a href="tel:+91917406996982" class="top-link fw-medium"><i class="bi bi-telephone"></i> Request
+                        Info</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== LOGO BAR ========== -->
+        <div class="middle-bar">
+            <div class="container d-flex align-items-center justify-content-between h-100">
+                <a href="/" class="logo" aria-label="IZee Business School home">
+                    <img src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Logo-1-1.png.webp"
+                        alt="IZee Business School" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+                    <span class="logo-text" hidden>IZee<small>Business School</small></span>
+                </a>
+
+                <ul class="utility-links d-none d-lg-flex">
+                    <li><a href="https://izeeinstitutions.com/blog/">Blog</a></li>
+                    <li><a href="https://izeeinstitutions.com/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="https://izeeinstitutions.com/wp-content/uploads/2024/05/Mandatory-Disclosure-1.pdf"
+                            target="_blank" rel="noopener noreferrer">Mandatory
+                            Disclosure</a></li>
+                    <li><a href="https://izeeinstitutions.com/complaintbox/">Complaint Box - Student Grievance Form</a>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2 gap-md-3">
+                    <a href="tel:+918050002929" class="hotline">
+                        <span class="hotline-icon"><i class="bi bi-telephone"></i></span>
+                        <span class="hotline-text">
+                            <small>Admission Hotline</small>
+                            <strong>8050002929</strong>
+                        </span>
+                    </a>
+                    <!-- <button class="icon-btn" type="button" data-bs-toggle="collapse" data-bs-target="#siteSearch"
+                        aria-expanded="false" aria-controls="siteSearch" aria-label="Search">
+                        <i class="bi bi-search"></i>
+                    </button> -->
+                    <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-label="Open menu">
+                        <i class="bi bi-list fs-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search panel -->
+        <!-- <div class="collapse search-panel" id="siteSearch">
+            <form class="container py-3 d-flex gap-2" role="search">
+                <input type="search" class="form-control" placeholder="Search..." aria-label="Search" />
+                <button type="submit" class="btn-red px-4">SEARCH</button>
+            </form>
+        </div> -->
+
+        <!-- ========== DESKTOP MENU ========== -->
+        <nav class="main-nav d-none d-lg-block" aria-label="Main">
+            <div class="container position-relative">
+                <ul class="nav-list">
+
+                    <!-- About Us with mega menu -->
+                    <li class="nav-entry has-mega">
+                        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="aboutMega">
+                            About Us <i class="bi bi-chevron-down"></i>
+                        </button>
+
+                        <div class="mega-menu" id="aboutMega">
+                            <div class="mega-col">
+                                <h6>Who We Are</h6>
+                                <a href="https://izeeinstitutions.com/about-us-izee/">About IZee</a>
+                                <a href="https://izeeinstitutions.com/mission-vision-values-izee/">Mission Vision &amp;
+                                    Values</a>
+                                <a href="https://izeeinstitutions.com/izee-leadership/">IZee Leadership</a>
+                            </div>
+                            <div class="mega-col">
+                                <h6>Leadership &amp; Faculty</h6>
+                                <a href="https://izeeinstitutions.com/faculty-izee/">Faculty at IZee</a>
+                                <a href="https://izeeinstitutions.com/message-from-the-chairman-izee/">Message from
+                                    Chairman</a>
+                                <a href="https://izeeinstitutions.com/message-from-the-secretary-izee/">Message from the
+                                    Secretary &amp; Treasurer</a>
+                                <a href="https://izeeinstitutions.com/message-from-the-leadership-izee/">Message from
+                                    the Leadership Team</a>
+                                <a href="https://izeeinstitutions.com/governing-counsel-advisory-board/">Governing
+                                    Council &amp; Advisory Board</a>
+                            </div>
+                            <div class="mega-col">
+                                <h6>Recognition</h6>
+                                <a href="https://izeeinstitutions.com/accreditation-and-associations-izee/">Accreditation
+                                    and Associations</a>
+                                <a href="https://izeeinstitutions.com/ranking-awards-izee/">Ranking &amp; Awards</a>
+                                <a href="https://izeeinstitutions.com/press-release-gallery-izee/">Press Release</a>
+                            </div>
+                            <a href="#" class="mega-card">
+                                <img src="https://izeeinstitutions.com/izeelens/wp-content/uploads/2026/12/Featured-Card.webp"
+                                    alt="" onerror="this.hidden=true;" />
+                                <span class="mega-card-body">
+                                    <span class="eyebrow">IZEE HIGHLIGHTS</span>
+                                    <span class="title">17 Years of Excellence</span>
+                                    <span class="text">Personal, knowledge, personality and confidence growth.</span>
+                                    <span class="more">Know More About IZee <i class="bi bi-arrow-right"></i></span>
+                                </span>
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Explore Programs -->
+                    <li class="nav-entry has-mega">
+                        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="programsMega">
+                            Explore Programs <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="mega-menu mega-programs" id="programsMega">
+                            <div class="mega-col">
+                                <h6>Post Graduate <span>(South Campus)</span></h6>
+                                <a href="https://izeeinstitutions.com/hybrid-mba/">Hybrid MBA</a>
+                                <a href="https://izeeinstitutions.com/global-mba-in-business-analytics/">MBA + PGPM -
+                                    IBM Integrated</a>
+                                <a href="https://izeeinstitutions.com/ai-first-mba-with-industry-immersion/">MBA + PGPM
+                                    - AI First Entrepreneurship &amp; Innovation</a>
+                            </div>
+                            <div class="mega-col">
+                                <h6>Engineering <span>(North Campus)</span></h6>
+                                <a href="https://izeeedu.com/courses/btech-in-computer-science-and-engineering/">Computer
+                                    Science &amp; Engineering</a>
+                                <a
+                                    href="https://izeeedu.com/courses/b-tech-cse-artificial-intelligence-machine-learning/">Computer
+                                    Science &amp; Engineering AI-ML</a>
+                                <a href="https://izeeedu.com/courses/btech-electronics-and-communication-engineering/">Electronics
+                                    &amp; Communications Engineering</a>
+                                <a href="/">Electrical
+                                    &amp; Electronics Engineering</a>
+                            </div>
+                            <div class="mega-col">
+                                <h6>Undergraduate <span>(South &amp; North Campuses)</span></h6>
+                                <a href="https://izeeinstitutions.com/bca/">BCA (AI-ML/Cybersecurity/Ethical
+                                    Hacking)</a>
+                                <a href="https://izeeinstitutions.com/bba/">BBA (Entrepreneurship/Digital
+                                    Marketing/Logistics)</a>
+                                <a href="http://izeeinstitutions.com/bba-aviation/">BBA Aviation (Logistics &amp; Supply
+                                    Chain Management)</a>
+                                <a href="https://izeeinstitutions.com/b-com/">BCom (ACCA/CMA/CA Pathway)</a>
+                            </div>
+                            <div class="mega-col">
+                                <h6>Law <span>(South Campus)</span></h6>
+                                <a href="/">BBA LLB (5 Years Integrated)</a>
+                                <a href="/">BA LLB (5 Years Integrated)</a>
+                                <a href="/">LLB (3 Years)</a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-entry"><a class="nav-btn" href="https://izeeinstitutions.com/ibm-edge-2/">IBM
+                            Edge</a></li>
+
+                    <!-- Admissions -->
+                    <li class="nav-entry has-mega has-drop">
+                        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="admissionsMenu">
+                            Admissions <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="drop-menu" id="admissionsMenu">
+                            <div class="mega-col">
+                                <h6>Process</h6>
+                                <a href="https://izeeinstitutions.com/admission-selection-process-izee/">Admission
+                                    Selection Process</a>
+                                <a href="https://izeeinstitutions.com/eligibility-izee/">Eligibility</a>
+                            </div>
+                            <div class="mega-col">
+                                <h6>Apply</h6>
+                                <a href="https://apply.izeeinstitutions.com/" target="_blank"
+                                    rel="noopener noreferrer">Online Application Form</a>
+                            </div>
+                            <div class="mega-col">
+                                <h6>Fees &amp; Funding</h6>
+                                <a href="https://izeeinstitutions.com/fee-structure-izee/">Brochure &amp; Fee</a>
+                                <a href="https://izeeinstitutions.com/loan-izee/">Loan</a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- Placements (About Us jaisa design) -->
+                    <li class="nav-entry has-mega">
+                        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="placementsMega">
+                            Placements <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="mega-menu" id="placementsMega">
+                            <div class="mega-col">
+                                <h6>Results</h6>
+                                <a href="https://izeeinstitutions.com/placements-izee/">How are we different</a>
+                                <a href="https://izeeinstitutions.com/placement-statistics-izee/">Placement
+                                    Statistics</a>
+                                <a href="https://izeeinstitutions.com/placement-snapshot-izee/">Placement Snapshot</a>
+                            </div>
+                            <div class="mega-col">
+                                <h6>Job Readiness</h6>
+                                <a href="https://izeeinstitutions.com/izee-hireathon/">IZee Placement Hireathon</a>
+                                <a href="https://izeeinstitutions.com/izee-finishing-school-izee/">IZee Finishing
+                                    School</a>
+                            </div>
+                            <div class="mega-col">
+                                <h6>Industry Exposure</h6>
+                                <a
+                                    href="https://izeeinstitutions.com/industrial-visits-at-izee-explore-corporate-exposure-with-izee/">Industrial
+                                    Visits</a>
+                                <a href="https://izeeinstitutions.com/industry-interface-izee/">Industry Interface</a>
+                                <a href="https://izeeinstitutions.com/mega-job-fair/">Mega Job Fair</a>
+                            </div>
+                            <a href="#" class="mega-card">
+                                <!-- apni placement photo ka path yahan daalein -->
+                                <img src="https://izeeinstitutions.com/izeelens/wp-content/uploads/2026/12/Featured-Card-1.webp"
+                                    alt="" onerror="this.hidden=true;" />
+                                <span class="mega-card-body">
+                                    <span class="eyebrow">IZEE HIGHLIGHTS</span>
+                                    <span class="title">95% Placement Record</span>
+                                    <span class="text">300+ recruiting companies hire from IZee.</span>
+                                    <span class="more">View Placement Snapshot <i class="bi bi-arrow-right"></i></span>
+                                </span>
+                            </a>
+                        </div>
+                    </li>
+
+                    <!-- Campus -->
+                    <li class="nav-entry has-mega has-drop">
+                        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="campusMenu">
+                            Campus <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="drop-menu mega-col" id="campusMenu">
+                            <a href="https://izeeinstitutions.com/jigani-campus/">Jigani Campus</a>
+                            <a href="https://izeeinstitutions.com/doddaballapura-campus/">Doddaballapura Campus</a>
+                        </div>
+                    </li>
+
+                    <li class="nav-entry"><a class="nav-btn"
+                            href="https://izeeinstitutions.com/life-at-izee/">Life@Izee</a></li>
+
+                    <!-- Gallery -->
+                    <li class="nav-entry has-mega has-drop drop-end">
+                        <button type="button" class="nav-btn" aria-expanded="false" aria-controls="galleryMenu">
+                            Gallery <i class="bi bi-chevron-down"></i>
+                        </button>
+                        <div class="drop-menu" id="galleryMenu">
+                            <div class="mega-col">
+                                <h6>Photos & Videos</h6>
+                                <a href="https://izeeinstitutions.com/gallery-izee/">Photo</a>
+                                <a href="https://izeeinstitutions.com/gallery-motion/">Video</a>
+                            </div>
+                            <div class="mega-col">
+                                <h6>Global Exposure</h6>
+                                <a href="https://izeeinstitutions.com/global-gallery/">International Immersion
+                                    Program</a>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="nav-entry"><a class="nav-btn" href="https://izeeinstitutions.com/contact-us/">Contact
+                            Us</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ========== MOBILE MENU (OFFCANVAS) ========== -->
+    <div class="offcanvas offcanvas-end mobile-menu" tabindex="-1" id="mobileMenu" aria-label="Mobile menu">
+        <div class="offcanvas-header">
+            <a href="/" class="logo" aria-label="IZee Business School home">
+                <img src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Logo-1-1.png.webp"
+                    alt="IZee Business School" onerror="this.hidden=true; this.nextElementSibling.hidden=false;" />
+                <span class="logo-text" hidden>IZee<small>Business School</small></span>
+            </a>
+            <button type="button" class="m-close" data-bs-dismiss="offcanvas" aria-label="Close"><i
+                    class="bi bi-x-lg"></i></button>
+        </div>
+
+        <div class="offcanvas-body">
+            <nav id="mobileNav" aria-label="Mobile">
+                <div class="m-item">
+                    <button class="m-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mAbout"
+                        aria-expanded="false" aria-controls="mAbout">
+                        About Us <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="collapse" id="mAbout" data-bs-parent="#mobileNav">
+                        <div class="m-sub">
+                            <h6>Who We Are</h6>
+                            <a href="https://izeeinstitutions.com/about-us-izee/">About IZee</a>
+                            <a href="https://izeeinstitutions.com/mission-vision-values-izee/">Mission Vision &amp;
+                                Values</a>
+                            <a href="https://izeeinstitutions.com/izee-leadership/">IZee Leadership</a>
+                            <h6>Leadership &amp; Faculty</h6>
+                            <a href="https://izeeinstitutions.com/faculty-izee/">Faculty at IZee</a>
+                            <a href="https://izeeinstitutions.com/message-from-the-chairman-izee/">Message from
+                                Chairman</a>
+                            <a href="https://izeeinstitutions.com/message-from-the-secretary-izee/">Message from the
+                                Secretary &amp; Treasurer</a>
+                            <a href="https://izeeinstitutions.com/message-from-the-leadership-izee/">Message from the
+                                Leadership Team</a>
+                            <a href="https://izeeinstitutions.com/governing-counsel-advisory-board/">Governing Council
+                                &amp; Advisory Board</a>
+                            <h6>Recognition</h6>
+                            <a href="https://izeeinstitutions.com/accreditation-and-associations-izee/">Accreditation
+                                and Associations</a>
+                            <a href="https://izeeinstitutions.com/ranking-awards-izee/">Ranking &amp; Awards</a>
+                            <a href="https://izeeinstitutions.com/press-release-gallery-izee/">Press Release</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-item">
+                    <button class="m-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mPrograms"
+                        aria-expanded="false" aria-controls="mPrograms">
+                        Explore Programs <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="collapse" id="mPrograms" data-bs-parent="#mobileNav">
+                        <div class="m-sub">
+                            <h6>Post Graduate (South Campus)</h6>
+                            <a href="https://izeeinstitutions.com/hybrid-mba/">Hybrid MBA</a>
+                            <a href="https://izeeinstitutions.com/global-mba-in-business-analytics/">MBA + PGPM - IBM
+                                Integrated</a>
+                            <a href="https://izeeinstitutions.com/ai-first-mba-with-industry-immersion/">MBA + PGPM - AI
+                                First Entrepreneurship &amp; Innovation</a>
+                            <h6>Engineering (North Campus)</h6>
+                            <a href="https://izeeedu.com/courses/btech-in-computer-science-and-engineering/">Computer
+                                Science &amp; Engineering</a>
+                            <a href="https://izeeedu.com/courses/b-tech-cse-artificial-intelligence-machine-learning/">Computer
+                                Science &amp; Engineering AI-ML</a>
+                            <a href="https://izeeedu.com/courses/btech-electronics-and-communication-engineering/">Electronics
+                                &amp; Communications Engineering</a>
+                            <a href="/">Electrical
+                                &amp; Electronics Engineering</a>
+                            <h6>Undergraduate (South &amp; North Campuses)</h6>
+                            <a href="https://izeeinstitutions.com/bca/">BCA (AI-ML/Cybersecurity/Ethical Hacking)</a>
+                            <a href="https://izeeinstitutions.com/bba/">BBA (Entrepreneurship/Digital
+                                Marketing/Logistics)</a>
+                            <a href="http://izeeinstitutions.com/bba-aviation/">BBA Aviation (Logistics &amp; Supply
+                                Chain Management)</a>
+                            <a href="https://izeeinstitutions.com/b-com/">BCom (ACCA/CMA/CA Pathway)</a>
+                            <h6>Law (South Campus)</h6>
+                            <a href="/">BBA LLB (5 Years Integrated)</a>
+                            <a href="/">BA LLB (5 Years Integrated)</a>
+                            <a href="/">LLB (3 Years)</a>
+                        </div>
+                    </div>
+                </div>
+                <a class="m-link" href="https://izeeinstitutions.com/ibm-edge-2/">IBM Edge</a>
+                <div class="m-item">
+                    <button class="m-link collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mAdmissions" aria-expanded="false" aria-controls="mAdmissions">
+                        Admissions <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="collapse" id="mAdmissions" data-bs-parent="#mobileNav">
+                        <div class="m-sub">
+                            <h6>Process</h6>
+                            <a href="https://izeeinstitutions.com/admission-selection-process-izee/">Admission Selection
+                                Process</a>
+                            <a href="https://izeeinstitutions.com/eligibility-izee/">Eligibility</a>
+                            <h6>Apply</h6>
+                            <a href="https://apply.izeeinstitutions.com/" target="_blank"
+                                rel="noopener noreferrer">Online Application Form</a>
+                            <h6>Fees &amp; Funding</h6>
+                            <a href="https://izeeinstitutions.com/fee-structure-izee/">Brochure &amp; Fee</a>
+                            <a href="https://izeeinstitutions.com/loan-izee/">Loan</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-item">
+                    <button class="m-link collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#mPlacements" aria-expanded="false" aria-controls="mPlacements">
+                        Placements <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="collapse" id="mPlacements" data-bs-parent="#mobileNav">
+                        <div class="m-sub">
+                            <h6>Results</h6>
+                            <a href="https://izeeinstitutions.com/placements-izee/">How are we different</a>
+                            <a href="https://izeeinstitutions.com/placement-statistics-izee/">Placement
+                                Statistics</a>
+                            <a href="https://izeeinstitutions.com/placement-snapshot-izee/">Placement Snapshot</a>
+                            <h6>Job Readiness</h6>
+                            <a href="https://izeeinstitutions.com/izee-hireathon/">IZee Placement Hireathon</a>
+                            <a href="https://izeeinstitutions.com/izee-finishing-school-izee/">IZee Finishing
+                                School</a>
+                            <h6>Industry Exposure</h6>
+                            <a
+                                href="https://izeeinstitutions.com/industrial-visits-at-izee-explore-corporate-exposure-with-izee/">Industrial
+                                Visits</a>
+                            <a href="https://izeeinstitutions.com/industry-interface-izee/">Industry Interface</a>
+                            <a href="https://izeeinstitutions.com/mega-job-fair/">Mega Job Fair</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="m-item">
+                    <button class="m-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mCampus"
+                        aria-expanded="false" aria-controls="mCampus">
+                        Campus <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="collapse" id="mCampus" data-bs-parent="#mobileNav">
+                        <div class="m-sub">
+                            <a href="https://izeeinstitutions.com/jigani-campus/">Jigani Campus</a>
+                            <a href="https://izeeinstitutions.com/doddaballapura-campus/">Doddaballapura Campus</a>
+                        </div>
+                    </div>
+                </div>
+                <a class="m-link" href="https://izeeinstitutions.com/life-at-izee/">Life@IZee</a>
+                <div class="m-item">
+                    <button class="m-link collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#mGallery"
+                        aria-expanded="false" aria-controls="mGallery">
+                        Gallery <i class="bi bi-chevron-down"></i>
+                    </button>
+                    <div class="collapse" id="mGallery" data-bs-parent="#mobileNav">
+                        <div class="m-sub">
+                            <h6>Photos & Videos</h6>
+                            <a href="https://izeeinstitutions.com/gallery-izee/">Photo</a>
+                            <a href="https://izeeinstitutions.com/gallery-motion/">Video</a>
+                            <h6>Global Exposure</h6>
+                            <a href="https://izeeinstitutions.com/global-gallery/">International Immersion
+                                Program</a>
+                        </div>
+                    </div>
+                </div>
+                <a class="m-link" href="https://izeeinstitutions.com/contact-us/">Contact Us</a>
+            </nav>
+
+            <div class="m-extra">
+                <a href="https://izeeedu.com/" target="_blank" rel="noopener noreferrer" class="m-college">IZEE COLLEGE
+                    OF ENGINEERING <i class="bi bi-arrow-up-right"></i></a>
+                <div class="m-chips">
+                    <a href="https://izeeinstitutions.com/blog/">Blog</a>
+                    <a href="https://izeeinstitutions.com/privacy-policy/">Privacy Policy</a>
+                    <a href="https://izeeinstitutions.com/wp-content/uploads/2024/05/Mandatory-Disclosure-1.pdf"
+                        target="_blank" rel="noopener noreferrer">Mandatory Disclosure</a>
+                    <a href="https://izeeinstitutions.com/complaintbox/">Complaint Box - Student Grievance Form</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="m-footer">
+            <a href="tel:+918050002929" class="m-hotline">
+                <span class="hotline-icon"><i class="bi bi-telephone"></i></span>
+                <span class="hotline-text"><small>Admission Hotline</small><strong>8050002929</strong></span>
+            </a>
+            <div class="d-flex gap-2">
+                <a href="https://wa.me/917406996982" target="_blank" rel="noopener noreferrer" class="m-action">Chat
+                    With Us</a>
+                <a href="https://apply.izeeinstitutions.com/" target="_blank" rel="noopener noreferrer"
+                    class="m-action primary">Apply Now <i class="bi bi-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Desktop submenus: opens on hover (mouse), tap (touch) or Enter (keyboard)
+        document.querySelectorAll('.has-mega').forEach(function (item) {
+            var button = item.querySelector('.nav-btn');
+            var timer;
+            var pointer = '';
+
+            function setOpen(open) {
+                clearTimeout(timer);
+                if (open) {
+                    document.querySelectorAll('.has-mega.is-open').forEach(function (other) {
+                        if (other === item) return;
+                        other.classList.remove('is-open');
+                        other.querySelector('.nav-btn').setAttribute('aria-expanded', 'false');
+                    });
+                }
+                item.classList.toggle('is-open', open);
+                button.setAttribute('aria-expanded', String(open));
+            }
+
+            item.addEventListener('pointerenter', function (e) {
+                if (e.pointerType === 'mouse') setOpen(true);
+            });
+
+            item.addEventListener('pointerleave', function (e) {
+                if (e.pointerType === 'mouse') {
+                    // short delay so the menu does not flicker
+                    timer = setTimeout(function () { setOpen(false); }, 150);
+                }
+            });
+
+            button.addEventListener('pointerdown', function (e) { pointer = e.pointerType; });
+
+            button.addEventListener('click', function () {
+                setOpen(pointer === 'mouse' ? true : !item.classList.contains('is-open'));
+                pointer = '';
+            });
+
+            item.addEventListener('focusout', function (e) {
+                if (e.relatedTarget && !item.contains(e.relatedTarget)) setOpen(false);
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!item.contains(e.target)) setOpen(false);
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && item.classList.contains('is-open')) {
+                    setOpen(false);
+                    button.focus();
+                }
+            });
+        });
+
+        // Screen desktop size ho jaye to offcanvas band kar do
+        window.matchMedia('(min-width: 992px)').addEventListener('change', function (e) {
+            var menu = bootstrap.Offcanvas.getInstance(document.getElementById('mobileMenu'));
+            if (e.matches && menu) menu.hide();
+        });
+    </script>
+</body>
+
+</html>
