@@ -3181,7 +3181,9 @@ get_header();
             and how it differentiates IZee from the crowd.
           </p>
         </div>
-
+<?php
+$mc = do_shortcode( '[izee_media_coverage]' );
+if ( strpos( $mc, 'media-cov__grid' ) !== false ) : echo $mc; else : ?>
         <div class="media-cov__grid">
           <!-- Featured -->
           <a href="#" class="media-feature" data-anim="fade-up" style="--d: 0.15s">
@@ -3340,7 +3342,7 @@ get_header();
             </a>
           </div>
         </div>
-
+	<?php endif; ?>
         <div class="media-cov__cta" data-anim="fade-up" style="--d: 0.1s">
           <a href="https://izeeinstitutions.com/izeelens/" class="btn-hero btn-hero--primary">
             Find Out More

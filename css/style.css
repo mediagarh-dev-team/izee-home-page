@@ -6988,3 +6988,6 @@ select.enq-control option {
     animation: none !important;
   }
 }
+.rec__play-btn {
+  background: transparent !important;
+}
