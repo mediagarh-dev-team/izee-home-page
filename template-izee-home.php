@@ -15,9 +15,7 @@ get_header();
     <link href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css" rel="stylesheet" />
     <!-- Custom CSS -->
     <link href="<?php echo get_template_directory_uri(); ?>/izee-home-page/css/style.css" rel="stylesheet" />
-
-
-    <!-- ===================== HERO ===================== -->
+  <!-- ===================== HERO ===================== -->
     <section class="hero" id="home">
       <div class="hero__wrap">
         <!-- Main card (video + content) -->
@@ -26,7 +24,7 @@ get_header();
           <div class="hero__media">
             <video
               class="hero__video hero__video--desktop"
-              data-src="https://izeeinstitutions.com//wp-content//uploads//2026/06//Welcome-to-IZee-Business-School.mp4"
+              data-src="https://izeeinstitutions.com//wp-content//uploads//2026//06//Welcome-to-IZee-Business-School.mp4"
               poster="assets/images/hero-desktop-poster.jpg"
               muted
               loop
@@ -143,7 +141,7 @@ get_header();
               <div class="story-video__player"></div>
               <img
                 class="story-video__poster"
-                src="https://izeeinstitutions.com/wp-content/uploads/2024/12/3aac71c6b180c83a499b2c491a41132a-1-scaled-1.jpg.webp"
+                src="https://izeeinstitutions.com/wp-content/uploads/2026/12/thumbnail-zqqODqnfStQ-1280x720-1.webp"
                 alt="IZee Group of Institutions video thumbnail"
                 loading="lazy"
               />
@@ -2000,6 +1998,10 @@ get_header();
             <path d="M18 6 6 18M6 6l12 12" />
           </svg>
         </button>
+          >
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
         <div class="ps-modal__frame-wrap">
           <iframe
             id="psModalFrame"
@@ -3818,7 +3820,6 @@ get_header();
         </div>
       </div>
     </section>
-    <!-- Sticky enquire tab -->
 
     <!-- NoPaperForms (Meritto) widget script -->
     <script type="text/javascript">

@@ -2490,7 +2490,6 @@ select.enq-control option {
 .rec-card {
   display: grid;
   place-items: center;
-  padding: 10px 16px;
   min-height: 76px;
   max-height: 76px;
   background: #fff;
@@ -2506,8 +2505,8 @@ select.enq-control option {
   display: block;
   width: auto;
   height: auto;
-  max-width: 58%;
-  max-height: 53px;
+  max-width: 100%;
+  max-height: 76px;
   object-fit: cover;
   transition: transform 0.4s ease;
   pointer-events: none;
@@ -2560,7 +2559,6 @@ select.enq-control option {
   width: 108px;
   height: 52px;
   margin-right: 8px;
-  padding: 8px 12px;
   aspect-ratio: auto;
 }
 
@@ -4034,10 +4032,9 @@ select.enq-control option {
     transform: translateX(-50%);
   }
   .rec-marquee .rec-card {
-    width: 122px;
-  }
-  .rec-card img {
-    max-width: 72%;
+    width: 176px;
+    min-width: 176px;
+    max-width: 176px;
   }
 }
 
@@ -5793,8 +5790,8 @@ select.enq-control option {
 /* Close button: sits inside the top-right corner of the frame — always visible */
 .ps-modal__close {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 26px;
+  right: 3px;
   z-index: 2;
   display: flex;
   align-items: center;

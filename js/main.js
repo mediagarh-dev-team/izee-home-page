@@ -835,76 +835,63 @@
 })();
 
 /* =========================================================
-   9. Testimonials — desktop grid, mobile Swiper infinite loop
+   9. Testimonials — mobile slider dots
    ========================================================= */
 (function () {
-  var el = document.querySelector('.testimonials__track');
-  if (!el || typeof Swiper === 'undefined') return;
+  function initTestimonialDots() {
+    var track = document.getElementById('testiTrack');
+    var dotsWrap = document.getElementById('testiDots');
+    if (!track || !dotsWrap) return;
 
-  var mq = window.matchMedia('(max-width: 991.98px)');
-  var swiper = null;
+    var cards = track.querySelectorAll('.testi-card');
+    var dots = [];
 
-  function initSlider() {
-    swiper = new Swiper(el, {
-      slidesPerView: 1.1,
-      spaceBetween: 14,
-      loop: true,
-      grabCursor: true,
-      autoplay: {
-        delay: 3500,
-        disableOnInteraction: false,
-        pauseOnMouseEnter: true
-      },
-      pagination: {
-        el: document.getElementById('testiDots'),
-        clickable: true,
-        bulletClass: 'testimonials__dot',
-        bulletActiveClass: 'is-active',
-        renderBullet: function (index, className) {
-          return '<span class="' + className + '"></span>';
-        }
-      },
-      breakpoints: {
-        576: { slidesPerView: 1.6, spaceBetween: 16 },
-        768: { slidesPerView: 2.1, spaceBetween: 18 }
-      }
+    cards.forEach(function (card, i) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'testimonials__dot' + (i === 0 ? ' is-active' : '');
+      dot.setAttribute('aria-label', 'Show testimonial ' + (i + 1));
+      dot.addEventListener('click', function () {
+        track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      });
+      dotsWrap.appendChild(dot);
+      dots.push(dot);
     });
-  }
 
-  function resetStyles() {
-    ['swiper-initialized', 'swiper-horizontal', 'swiper-pointer-events',
-      'swiper-backface-hidden'].forEach(function (cls) { el.classList.remove(cls); });
-    el.removeAttribute('style');
-    var wrapper = el.querySelector('.swiper-wrapper');
-    if (wrapper) wrapper.removeAttribute('style');
-    el.querySelectorAll('.swiper-slide-duplicate').forEach(function (n) { n.remove(); });
-    el.querySelectorAll('.testi-card').forEach(function (n) {
-      n.removeAttribute('style');
-      n.classList.remove('swiper-slide-active', 'swiper-slide-next',
-        'swiper-slide-prev', 'swiper-slide-visible');
-    });
-    // dots hide
-    var dots = document.getElementById('testiDots');
-    if (dots) dots.innerHTML = '';
-  }
+    var ticking = false;
+    function updateActive() {
+      var scrollLeft = track.scrollLeft;
+      var active = 0;
+      var minDist = Infinity;
 
-  function update() {
-    if (mq.matches) {
-      if (!swiper) initSlider();
-    } else {
-      if (swiper) {
-        swiper.destroy(true, true);
-        swiper = null;
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () { resetStyles(); });
+      if (scrollLeft + track.clientWidth >= track.scrollWidth - 4) {
+        active = cards.length - 1;
+      } else {
+        cards.forEach(function (card, i) {
+          var dist = Math.abs(card.offsetLeft - track.offsetLeft - scrollLeft);
+          if (dist < minDist) { minDist = dist; active = i; }
         });
       }
+
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === active); });
+      ticking = false;
     }
+
+    track.addEventListener('scroll', function () {
+      if (!ticking) {
+        window.requestAnimationFrame(updateActive);
+        ticking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', updateActive);
   }
 
-  update();
-  if (mq.addEventListener) mq.addEventListener('change', update);
-  else mq.addListener(update);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTestimonialDots);
+  } else {
+    initTestimonialDots();
+  }
 })();
 
 /* =========================================================
