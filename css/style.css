@@ -2513,6 +2513,13 @@ select.enq-control option {
 }
 
 /* Phone video (frame + red boxes are part of the video itself) */
+.rec__player {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+
 .rec-video {
   display: block;
   width: 100%;
@@ -2521,6 +2528,46 @@ select.enq-control option {
   object-fit: cover;
   background: #fff;
   pointer-events: none;
+}
+
+/* Play icon overlay */
+.rec__play-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  pointer-events: all;
+}
+
+.rec__play-btn img {
+  width: clamp(56px, 18%, 88px);
+  height: auto;
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Hide play icon while playing */
+.rec__player.is-playing .rec__play-btn {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+}
+
+/* Show play icon on hover even while playing */
+.rec__player.is-playing:hover .rec__play-btn {
+  opacity: 1;
+  pointer-events: all;
+  transform: scale(1);
 }
 
 /* Mobile marquee (rows are built by js/recruiters.js) */

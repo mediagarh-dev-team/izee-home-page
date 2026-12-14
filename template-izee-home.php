@@ -375,7 +375,7 @@ get_header();
               loading="lazy"
             />
             <figcaption class="edge-item__caption">
-              <span class="edge-item__tag">Life at IZee</span>
+<!--               <span class="edge-item__tag">Life at IZee</span> -->
               <h3 class="edge-item__title">Where Extra Efforts Meet Extraordinary Futures</h3>
             </figcaption>
           </figure>
@@ -1195,7 +1195,7 @@ get_header();
                     />
                   </div>
                   <div class="deg-card__body">
-                    <h3 class="deg-card__title">BBA In Aviation</h3>
+                    <h3 class="deg-card__title">BBA Aviation</h3>
                     <ul class="deg-card__list">
                       <li>Aviation &amp; airline management fundamentals</li>
                       <li>Airport operations &amp; logistics training</li>
@@ -1385,10 +1385,10 @@ get_header();
               engineering education.
             </p>
             <div class="cta-eng__actions">
-              <a href="#apply" class="cta-btn cta-btn--primary">
+              <a href="https://apply.izeeinstitutions.com/" target="_blank" class="cta-btn cta-btn--primary">
                 Apply Now <i class="bi bi-arrow-right cta-btn__arrow"></i>
               </a>
-              <a href="#campus" class="cta-btn cta-btn--outline">Explore the Campus</a>
+              <a href="https://izeeedu.com/" target="_blank"  class="cta-btn cta-btn--outline">Explore the Campus</a>
             </div>
           </div>
 
@@ -1396,14 +1396,15 @@ get_header();
           <div class="cta-eng__visual" aria-hidden="false">
             <img
               class="cta-eng__grid"
-              src="https://izeeinstitutions.com/wp-content/uploads/2026/11/Banner.webp"
+              src="https://izeeinstitutions.com/wp-content/uploads/2026/12/bg-with-grid-img.webp"
               alt=""
               aria-hidden="true"
               loading="eager"
             />
+			  
             <img
               class="cta-eng__students"
-              src="https://izeeinstitutions.com/wp-content/uploads/2026/11/8a1cd71a-6a27-4a1c-b9d8-ecf8d06f1bd2-1.webp"
+              src="https://izeeinstitutions.com/wp-content/uploads/2026/11/8a1cd71a-6a27-4a1c-b9d8-ecf8d06f1bd2-1.webp"	 
               alt="IZee engineering graduates in convocation gowns"
               loading="lazy"
             />
@@ -1547,7 +1548,7 @@ get_header();
       </div>
     </section>
     <!-- ===================== PLACEMENTS: TOP RECRUITERS ===================== -->
-    <section class="rec" id="recruiters" data-recruiters>
+ 	<section class="rec" id="recruiters" data-recruiters>
       <div class="site-container">
         <div class="rec__head">
           <h2 class="section-title">IZee’s Game-Changing Placements of Batch 2024</h2>
@@ -1566,7 +1567,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/TATA-Consultancy-Services-logo-01-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-1.webp"
                   alt="TCS - Tata Consultancy Services"
                   loading="lazy"
                 />
@@ -1574,7 +1575,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Group.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-2.webp"
                   alt="IBM"
                   loading="lazy"
                 />
@@ -1582,7 +1583,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Vector.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-3.webp"
                   alt="Google"
                   loading="lazy"
                 />
@@ -1590,7 +1591,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Vector-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-4.webp"
                   alt="J.P. Morgan"
                   loading="lazy"
                 />
@@ -1598,7 +1599,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Group-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-5.webp"
                   alt="Broadridge"
                   loading="lazy"
                 />
@@ -1606,7 +1607,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Group-2.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-6.webp"
                   alt="JP Morgan Chase & Co."
                   loading="lazy"
                 />
@@ -1614,7 +1615,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/ICICI_Bank_Logo.svg-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-7.webp"
                   alt="ICICI Bank"
                   loading="lazy"
                 />
@@ -1622,7 +1623,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/images-3-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-8.webp"
                   alt="Raymond"
                   loading="lazy"
                 />
@@ -1630,7 +1631,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2025/04/HSBC-Logo.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-28.webp"
                   alt="HSBC"
                   loading="lazy"
                 />
@@ -1638,7 +1639,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/HDFC-Bank-logo-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-9.webp"
                   alt="HDFC Bank"
                   loading="lazy"
                 />
@@ -1646,7 +1647,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Axis_Bank_logo.svg-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-10.webp"
                   alt="Axis Bank"
                   loading="lazy"
                 />
@@ -1654,7 +1655,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Infosys_logo.svg-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-11.webp"
                   alt="Infosys"
                   loading="lazy"
                 />
@@ -1662,7 +1663,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Zomato_logo-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-12.webp"
                   alt="Zomato"
                   loading="lazy"
                 />
@@ -1670,7 +1671,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Wells_Fargo_Logo_2020-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-13.webp"
                   alt="Wells Fargo"
                   loading="lazy"
                 />
@@ -1678,7 +1679,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Flipkart-Logo-2015-present-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-14.webp"
                   alt="Flipkart"
                   loading="lazy"
                 />
@@ -1686,7 +1687,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Wipro_Primary_Logo_Color_RGB.svg-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-15.webp"
                   alt="Wipro"
                   loading="lazy"
                 />
@@ -1694,7 +1695,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/a679398e3b617cc4afadfb61fb50204a.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-26.webp"
                   alt="Durofoam"
                   loading="lazy"
                 />
@@ -1702,7 +1703,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/3cb5c50875ac33944b7d7d98bb520ffa.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-16.webp"
                   alt="Startek"
                   loading="lazy"
                 />
@@ -1710,7 +1711,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/image-31.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-17.webp"
                   alt="IndiaMART"
                   loading="lazy"
                 />
@@ -1718,7 +1719,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/4a2f7b6a41547ff0439b5a7755ca7cbe.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-27.webp"
                   alt="BlackBuck"
                   loading="lazy"
                 />
@@ -1726,7 +1727,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/3d63d1d61ab212f29463592ba89fce39-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-18.webp"
                   alt="International Development Association"
                   loading="lazy"
                 />
@@ -1734,7 +1735,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/2f52beb2948938f30c151cab4eb2b29a.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-19.webp"
                   alt="TSI"
                   loading="lazy"
                 />
@@ -1742,7 +1743,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/14271cafecc145ef76dc566e7ef0ffbf.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-30.webp"
                   alt="Bajaj Allianz"
                   loading="lazy"
                 />
@@ -1750,7 +1751,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/5789190b44263317c82abc587a507d4b.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-20.webp"
                   alt="Valtree"
                   loading="lazy"
                 />
@@ -1758,7 +1759,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/8907cd33b8c33ef6c89dcf0674e6fde7.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-21.webp"
                   alt="Anand Rathi"
                   loading="lazy"
                 />
@@ -1766,7 +1767,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/a51b5579eb94d660025f6df7a62b7e06.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-31.webp"
                   alt="Accenture"
                   loading="lazy"
                 />
@@ -1774,7 +1775,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/9b5d64d153df48e1db88cb947d694043.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-22.webp"
                   alt="Edutantra"
                   loading="lazy"
                 />
@@ -1782,7 +1783,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/22ebfb5f368e2e5240664b1cf3b7feaf.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-29.webp"
                   alt="Berger Paints"
                   loading="lazy"
                 />
@@ -1790,7 +1791,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/7801e19dd9e3dd21b80f03af696fd0e3-1.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-32.webp"
                   alt="EY"
                   loading="lazy"
                 />
@@ -1798,7 +1799,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/Vector-2.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-23.webp"
                   alt="Dell"
                   loading="lazy"
                 />
@@ -1806,7 +1807,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/d2039d71f4b2870f9eda427aa3a15083.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-24.webp"
                   alt="The Coding Cult"
                   loading="lazy"
                 />
@@ -1814,7 +1815,7 @@ get_header();
               <li class="rec-card">
                 <img
                   class="img-fluid"
-                  src="https://izeeinstitutions.com/wp-content/uploads/2024/12/9861a1afa172972509e5151ebaccc307.png.webp"
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/recruiters-logo-25.webp"
                   alt="Aurm"
                   loading="lazy"
                 />
@@ -1827,20 +1828,27 @@ get_header();
 
           <!-- Phone frame + red boxes are inside the video itself -->
           <div class="rec__media">
-            <video
-              class="rec-video"
-              src="https://izeeinstitutions.com/wp-content/uploads/2025/05/FINAL-VIDEO.mp4"
-              poster="assets/images/placements-video-poster.jpg"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              disablepictureinpicture
-              disableremoteplayback
-              aria-hidden="true"
-              tabindex="-1"
-            ></video>
+            <div class="rec__player">
+              <video
+                class="rec-video"
+                src="https://izeeinstitutions.com/wp-content/uploads/2026/12/bg-video-with-frame.mp4"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                disablepictureinpicture
+                disableremoteplayback
+                aria-hidden="true"
+                tabindex="-1"
+              ></video>
+              <button class="rec__play-btn" aria-label="Play video">
+                <img
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/Play.webp"
+                  alt=""
+                  draggable="false"
+                />
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -3835,4 +3843,3 @@ get_header();
     <script src="<?php echo get_template_directory_uri(); ?>/izee-home-page/js/animation.js"></script>
 
 <?php get_footer(); ?>
-

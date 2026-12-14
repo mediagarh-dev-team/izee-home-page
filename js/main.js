@@ -1,21 +1,3 @@
-/* =========================================================
-   IZee – Home page scripts  (js/main.js)
-   1. Story video (YouTube play / pause)
-   2. Experience slider (grid on desktop, Swiper on tablet/mobile)
-   3. Hero video loader (mobile square / desktop wide)
-   4. Placement Hireathon marquee
-   5. Milestone Journey
-   6. Our Degree Programs (tabs + Swiper per tab)
-   7. Placements / Top Recruiters (video + mobile 2-row marquee)
-   8. Reveal-on-scroll [data-anim] elements
-   9. Testimonials mobile slider dots
-  10. Life at IZee 3-D marquee
-  11. Visionaries hover / active card
-  12. Global Immersion CSS marquee
-  13. Leadership & Corporate Masterclass image slideshow
-  14. Placement Success Stories (reveal + dots + video modal)
-   ========================================================= */
-
 /* ---------- 1. YouTube: custom play / pause ---------- */
 (function () {
   var wrap = document.querySelector('[data-yt]');
@@ -561,33 +543,39 @@
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- a) video ---------- */
+  /* ---------- a) video (click-to-play/pause with sound, play icon toggle) ---------- */
   var video = section.querySelector('.rec-video');
-  if (video) {
+  var player = section.querySelector('.rec__player');
+  var playBtn = section.querySelector('.rec__play-btn');
+
+  if (video && player && playBtn) {
+    /* Start muted, unmute only after first user interaction */
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
     video.controls = false;
     video.setAttribute('playsinline', '');
 
-    var playVideo = function () {
-      var p = video.play();
-      if (p && p.catch) p.catch(function () { });
+    var togglePlay = function () {
+      if (video.paused) {
+        /* First click: unmute so sound plays */
+        video.muted = false;
+        var p = video.play();
+        if (p && p.catch) p.catch(function () { });
+        player.classList.add('is-playing');
+      } else {
+        video.pause();
+        player.classList.remove('is-playing');
+      }
     };
 
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (e) {
-            if (e.isIntersecting) playVideo();
-            else video.pause();
-          });
-        },
-        { threshold: 0.25 }
-      ).observe(video);
-    } else {
-      playVideo();
-    }
+    /* Clicking the play button OR anywhere on the player triggers toggle */
+    player.addEventListener('click', togglePlay);
+
+    /* When video ends (shouldn't happen with loop, but just in case) */
+    video.addEventListener('ended', function () {
+      player.classList.remove('is-playing');
+    });
   }
 
   /* ---------- b) mobile marquee ---------- */

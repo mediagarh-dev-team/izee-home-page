@@ -1835,20 +1835,27 @@
 
           <!-- Phone frame + red boxes are inside the video itself -->
           <div class="rec__media">
-            <video
-              class="rec-video"
-              src="https://izeeinstitutions.com/wp-content/uploads/2026/12/bg-video-with-frame.mp4"
-              poster="assets/images/placements-video-poster.jpg"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              disablepictureinpicture
-              disableremoteplayback
-              aria-hidden="true"
-              tabindex="-1"
-            ></video>
+            <div class="rec__player">
+              <video
+                class="rec-video"
+                src="https://izeeinstitutions.com/wp-content/uploads/2026/12/bg-video-with-frame.mp4"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                disablepictureinpicture
+                disableremoteplayback
+                aria-hidden="true"
+                tabindex="-1"
+              ></video>
+              <button class="rec__play-btn" aria-label="Play video">
+                <img
+                  src="https://izeeinstitutions.com/wp-content/uploads/2026/12/Play.webp"
+                  alt=""
+                  draggable="false"
+                />
+              </button>
+            </div>
           </div>
         </div>
       </div>
