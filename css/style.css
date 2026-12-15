@@ -69,7 +69,7 @@ section {
 }
 
 .hero {
-  padding-top: 50px !important;
+  padding-top: 16px !important;
 }
 /* =========================================================
    4. HERO
@@ -347,7 +347,9 @@ section {
   border-color: rgba(255, 255, 255, 0.45);
   transform: translateY(-2px);
 }
-
+.rec__play-btn {
+  background: transparent !important;
+}
 /* =========================================================
    5. ENQUIRE TAB (fixed side button)
    ========================================================= */
@@ -5135,7 +5137,7 @@ select.enq-control option {
 }
 
 .vis-card.is-active {
-  flex-grow: 3.6;
+  flex-grow: 2.6;
 }
 
 /* ---------- Two stacked images: thumb (collapsed) + full (active) ---------- */
@@ -5150,10 +5152,8 @@ select.enq-control option {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
-  transition:
-    opacity 0.45s ease,
-    filter 0.4s ease;
+  object-position: center 80%;
+  transition: opacity 0.45s ease;
 }
 
 .vis-card__thumb {
@@ -6987,7 +6987,4 @@ select.enq-control option {
   .admission-badge__dot::after {
     animation: none !important;
   }
-}
-.rec__play-btn {
-  background: transparent !important;
 }
