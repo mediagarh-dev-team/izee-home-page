@@ -74,7 +74,9 @@
         font-size: 13px;
         color: #1d1d1d;
       }
-
+      .m-close {
+        padding: 0px !important;
+      }
       .admission-note {
         display: inline-flex;
         align-items: center;
@@ -736,6 +738,14 @@
 
         .hotline .hotline-text {
           display: none;
+        }
+
+        .m-item .m-link:not(.collapsed) {
+          color: white !important;
+        }
+
+        .m-item [type='button']:focus {
+          background: #c8101a !important;
         }
       }
     </style>

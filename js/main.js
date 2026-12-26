@@ -334,103 +334,29 @@
   var items = root.querySelectorAll('.ms-item');
   var defaultItem = root.querySelector('.ms-item[data-default]');
   var mq = window.matchMedia('(max-width: 991.98px)');
-  var swiper = null;
 
-  /* ---------- desktop hover ---------- */
   function setActive(item) {
-    for (var i = 0; i < items.length; i++) {
-      items[i].classList.toggle('is-active', items[i] === item);
-    }
+    items.forEach(function (el) {
+      el.classList.toggle('is-active', el === item);
+    });
   }
 
   root.addEventListener('pointerover', function (e) {
     if (mq.matches || e.pointerType === 'touch') return;
-    var item = e.target.closest('.ms-item');
-    setActive(item || defaultItem);
+    setActive(e.target.closest('.ms-item') || defaultItem);
   });
+
   root.addEventListener('pointerleave', function (e) {
     if (mq.matches || e.pointerType === 'touch') return;
     setActive(defaultItem);
   });
 
-  /* ---------- slider (tablet + mobile) ---------- */
-  function initSlider() {
-    swiper = new Swiper(root, {
-      slidesPerView: 1.45,
-      spaceBetween: 12,
-      loop: true,
-      speed: 700,
-      grabCursor: true,
-      autoplay: {
-        delay: 2500,
-        disableOnInteraction: false
-      },
-      breakpoints: {
-        576: { slidesPerView: 2.4, spaceBetween: 14 },
-        768: { slidesPerView: 3.2, spaceBetween: 16 }
-      }
-    });
+  function reset() {
+    setActive(defaultItem);
   }
 
-  function resetWrapperStyles() {
-    // 1. Swiper-added classes root se hatao
-    ['swiper-initialized', 'swiper-horizontal', 'swiper-vertical',
-      'swiper-pointer-events', 'swiper-free-mode', 'swiper-backface-hidden'
-    ].forEach(function (cls) { root.classList.remove(cls); });
-
-    // 2. Root inline styles clear
-    root.removeAttribute('style');
-
-    // 3. Wrapper — removeAttribute taaki CSS display:grid wapas aaye
-    var wrapper = root.querySelector('.swiper-wrapper');
-    if (wrapper) {
-      wrapper.removeAttribute('style');
-    }
-
-    // 4. Loop-cloned duplicate slides remove
-    root.querySelectorAll('.swiper-slide-duplicate').forEach(function (el) { el.remove(); });
-
-    // 5. Real slides — inline styles + state classes clear
-    root.querySelectorAll('.ms-item').forEach(function (el) {
-      el.removeAttribute('style');
-      el.classList.remove(
-        'swiper-slide-active', 'swiper-slide-next', 'swiper-slide-prev',
-        'swiper-slide-visible', 'swiper-slide-fully-visible',
-        'swiper-slide-duplicate-active', 'swiper-slide-duplicate-next',
-        'swiper-slide-duplicate-prev'
-      );
-      el.removeAttribute('aria-hidden');
-      el.removeAttribute('inert');
-      el.removeAttribute('role');
-      el.removeAttribute('tabindex');
-    });
-
-    // 6. Force reflow
-    void root.offsetHeight;
-  }
-
-  function update() {
-    if (mq.matches) {
-      if (!swiper && typeof Swiper !== 'undefined') initSlider();
-    } else {
-      if (swiper) {
-        swiper.destroy(true, true);
-        swiper = null;
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () {
-            resetWrapperStyles();
-            setActive(defaultItem);
-          });
-        });
-        return;
-      }
-      setActive(defaultItem);
-    }
-  }
-
-  update();
-  if (mq.addEventListener) mq.addEventListener('change', update);
-  else mq.addListener(update);
+  if (mq.addEventListener) mq.addEventListener('change', reset);
+  else mq.addListener(reset);
 })();
 
 /* =========================================================

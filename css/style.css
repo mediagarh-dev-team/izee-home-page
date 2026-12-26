@@ -1486,19 +1486,15 @@ select.enq-control option {
   color: #2b2b2b;
 }
 
-.ms-slider.swiper {
-  overflow: visible;
-}
-
-.ms-slider .swiper-wrapper {
-  display: grid !important;
+.ms-track {
+  display: grid;
   grid-template-columns: repeat(8, 1fr);
   grid-template-rows: auto 80px auto;
   column-gap: 27px;
   align-items: stretch;
 }
 
-.ms-slider .swiper-wrapper::before {
+.ms-track::before {
   content: '';
   grid-column: 1 / -1;
   grid-row: 2;
@@ -1507,20 +1503,8 @@ select.enq-control option {
   background: linear-gradient(90deg, rgba(164, 9, 14, 0.35), rgba(164, 9, 14, 0.12));
 }
 
-.ms-slider .swiper-slide.ms-item {
+.ms-item {
   display: contents;
-}
-
-.ms-item--top .ms-card {
-  grid-row: 1;
-}
-
-.ms-item--bottom .ms-card {
-  grid-row: 3;
-}
-
-.ms-card {
-  grid-column: var(--col) / span 2;
 }
 
 .ms-card {
@@ -1534,6 +1518,7 @@ select.enq-control option {
   --c-desc: #555;
   --c-strong: var(--brand);
 
+  grid-column: var(--col) / span 2;
   display: flex;
   flex-direction: column;
   padding: 24px 28px 22px;
@@ -1545,6 +1530,14 @@ select.enq-control option {
     background-color 0.35s ease,
     border-color 0.35s ease,
     box-shadow 0.35s ease;
+}
+
+.ms-item--top .ms-card {
+  grid-row: 1;
+}
+
+.ms-item--bottom .ms-card {
+  grid-row: 3;
 }
 
 .ms-card__label {
@@ -1605,7 +1598,7 @@ select.enq-control option {
   transition: color 0.35s ease;
 }
 
-.ms-card__desc strong {
+.ms-card__brand {
   font-weight: 600;
   color: var(--c-strong);
   transition: color 0.35s ease;
@@ -2899,6 +2892,23 @@ select.enq-control option {
   .journey__head {
     gap: 32px;
   }
+  .ms-track {
+    column-gap: 20px;
+    grid-template-rows: auto 72px auto;
+  }
+  .ms-card {
+    padding: 20px 20px 18px;
+  }
+  .ms-card__year {
+    font-size: 40px;
+  }
+  .ms-card__title {
+    font-size: 15px;
+  }
+  .ms-card__pre,
+  .ms-card__desc {
+    font-size: 12px;
+  }
 
   /* Accr */
   .accr__head {
@@ -3193,7 +3203,11 @@ select.enq-control option {
 
   /* Milestone */
   .journey {
-    padding: 64px 0 72px;
+    padding: 64px 0;
+  }
+
+  .journey .site-container {
+    max-width: 640px;
   }
 
   .journey__head {
@@ -3202,107 +3216,113 @@ select.enq-control option {
     margin-bottom: 36px;
   }
 
-  .ms-slider.swiper {
-    overflow: hidden;
-    margin-right: -16px;
-  }
-
-  .ms-slider .swiper-wrapper {
-    display: flex !important;
-    align-items: stretch;
-    column-gap: 0;
-  }
-
-  .ms-slider .swiper-wrapper::before {
-    display: none;
-  }
-
-  .ms-slider .swiper-slide.ms-item {
+  .ms-track {
+    --line-x: 108px; /* dot + line ki position */
+    --text-x: 132px; /* text kahan se shuru */
+    --dot-y: 24px; /* year + dot ka center */
+    --dot-y-active: 40px;
+    --gap: 22px;
     display: flex;
     flex-direction: column;
-    height: auto;
+    gap: var(--gap);
   }
 
-  .ms-node {
-    grid-column: auto;
-    grid-row: auto;
-    justify-self: auto;
-    align-self: auto;
-    order: -1;
-    display: flex;
-    align-items: center;
-    width: auto;
-    height: 16px;
-    margin-bottom: 22px;
-  }
-
-  .ms-node::before {
+  .ms-track::before {
     display: none;
   }
 
-  .ms-node::after {
-    content: '';
-    position: absolute;
-    left: 16px;
-    right: 10px;
-    top: 50%;
-    height: 2px;
-    background: var(--brand);
-    transform: translateY(-50%);
+  .ms-item {
+    --y: var(--dot-y);
+    position: relative;
+    display: block;
+    padding-left: var(--text-x);
   }
 
-  .ms-node__dot {
-    position: relative;
-    left: auto;
-    top: auto;
-    flex-shrink: 0;
-    width: 16px;
-    height: 16px;
-    transform: none;
+  .ms-item.is-active {
+    --y: var(--dot-y-active);
+  }
+
+  /* line: is dot se agle dot tak */
+  .ms-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: var(--line-x);
+    top: var(--y);
+    bottom: calc(-1 * (var(--gap) + var(--dot-y)));
+    width: 1px;
+    background: rgba(164, 9, 14, 0.35);
+    transform: translateX(-50%);
+  }
+
+  /* 2026 se pehle wali line */
+  .ms-item:nth-last-child(2)::before {
+    bottom: calc(-1 * (var(--gap) + var(--dot-y-active)));
+  }
+
+  .ms-item--top .ms-card,
+  .ms-item--bottom .ms-card {
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    box-shadow: none;
   }
 
   .ms-item.is-active .ms-card {
-    --c-bg: #fff;
-    --c-border: #e6e6e6;
-    --c-label: #777;
-    --c-year: var(--brand);
-    --c-rule: var(--brand);
-    --c-pre: #555;
-    --c-title: #111;
-    --c-desc: #555;
-    --c-strong: var(--brand);
+    padding: 16px 18px;
     box-shadow: none;
   }
 
-  .ms-item.is-active .ms-card__rule {
-    width: 32px;
+  .ms-card__label,
+  .ms-card__rule {
+    display: none;
+  }
+
+  /* year card ke bahar, left column me */
+  .ms-card__year,
+  .ms-item.is-active .ms-card__year {
+    position: absolute;
+    left: 0;
+    top: calc(var(--y) - 20px);
+    margin: 0;
+    font-size: 30px;
+    line-height: 40px;
+    color: var(--brand);
+  }
+
+  .ms-card__pre {
+    font-size: 14px;
+  }
+  .ms-card__title {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.4;
+  }
+  .ms-card__desc {
+    font-size: 14px;
+  }
+
+  .ms-node {
+    position: absolute;
+    left: var(--line-x);
+    top: var(--y);
+    width: 12px;
+    height: 12px;
+    transform: translate(-50%, -50%);
+  }
+
+  .ms-item--top .ms-node::before,
+  .ms-item--bottom .ms-node::before {
+    display: none;
+  }
+
+  .ms-node__dot {
+    width: 12px;
+    height: 12px;
+    border-width: 1.5px;
   }
 
   .ms-item.is-active .ms-node__dot {
-    background: #fff;
     box-shadow: none;
-  }
-
-  .ms-card {
-    flex: 1;
-    padding: 24px;
-  }
-
-  .ms-card__label {
-    font-size: 12px;
-  }
-
-  .ms-card__year {
-    font-size: 48px;
-  }
-
-  .ms-card__pre,
-  .ms-card__desc {
-    font-size: 15px;
-  }
-
-  .ms-card__title {
-    font-size: 20px;
   }
 
   /* Accr */
@@ -3782,12 +3802,59 @@ select.enq-control option {
 
   /* Milestone */
   .journey {
-    padding: 48px 0 24px;
+    padding: 48px 0 24px 0px;
+  }
+
+  .journey .site-container {
+    padding-inline: 22px;
+  }
+
+  .journey__head {
+    gap: 18px;
+    margin-bottom: 30px;
+  }
+
+  .journey .section-title {
+    font-size: 24px;
   }
 
   .journey__lead {
-    font-size: 16px;
+    font-size: 13px;
     line-height: 1.65;
+  }
+
+  .ms-track {
+    --line-x: 74px;
+    --text-x: 92px;
+    --dot-y: 19px;
+    --dot-y-active: 33px;
+    --gap: 18px;
+  }
+
+  .ms-item.is-active .ms-card {
+    padding: 12px 14px;
+  }
+
+  .ms-card__year,
+  .ms-item.is-active .ms-card__year {
+    font-size: 22px;
+  }
+
+  .ms-card__pre,
+  .ms-card__desc {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .ms-card__title {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .ms-node,
+  .ms-node__dot {
+    width: 10px;
+    height: 10px;
   }
 
   /* Accr */
@@ -6986,5 +7053,42 @@ select.enq-control option {
   .admission-hero__glow,
   .admission-badge__dot::after {
     animation: none !important;
+  }
+}
+/* ===== MILESTONE DESKTOP LAYOUT FIX ===== */
+@media (min-width: 992px) {
+  .journey .ms-slider .ms-item:nth-child(1) > * {
+    grid-column: 1 / span 2 !important;
+  }
+  .journey .ms-slider .ms-item:nth-child(2) > * {
+    grid-column: 2 / span 2 !important;
+  }
+  .journey .ms-slider .ms-item:nth-child(3) > * {
+    grid-column: 3 / span 2 !important;
+  }
+  .journey .ms-slider .ms-item:nth-child(4) > * {
+    grid-column: 4 / span 2 !important;
+  }
+  .journey .ms-slider .ms-item:nth-child(5) > * {
+    grid-column: 5 / span 2 !important;
+  }
+  .journey .ms-slider .ms-item:nth-child(6) > * {
+    grid-column: 6 / span 2 !important;
+  }
+  .journey .ms-slider .ms-item:nth-child(7) > * {
+    grid-column: 7 / span 2 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms-card,
+  .ms-card__label,
+  .ms-card__year,
+  .ms-card__rule,
+  .ms-card__pre,
+  .ms-card__title,
+  .ms-card__desc,
+  .ms-card__brand,
+  .ms-node__dot {
+    transition: none;
   }
 }

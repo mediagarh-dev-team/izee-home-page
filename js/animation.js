@@ -12,6 +12,10 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || !('IntersectionObserver' in window)) return;
 
+  /* file do baar load ho jaaye to dobara mat chalao */
+  if (window.__izeeAnimLoaded) return;
+  window.__izeeAnimLoaded = true;
+
   /* ---------------------------------------------------------
      1. CSS (script ke saath inject hota hai)
      --------------------------------------------------------- */
@@ -40,10 +44,38 @@
     'transform-origin:left center;animation:ax-bar .6s var(--ax-ease) calc(var(--delay,0s) + .25s) backwards}',
     '@keyframes ax-bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}',
 
-    /* milestone timeline line draw (desktop) */
-    '.ax-line .swiper-wrapper::before{transform-origin:left center}',
-    '.ax-line:not(.ax-line-in) .swiper-wrapper::before{transform:scaleX(0)}',
-    '.ax-line.ax-line-in .swiper-wrapper::before{animation:ax-bar 1.5s var(--ax-ease) .1s backwards}'
+    /* milestone: desktop horizontal line */
+    '@media (min-width:992px){',
+    '.ms-track.ax-line::before{transform-origin:left center}',
+    '.ms-track.ax-line:not(.ax-line-in)::before{transform:scaleX(0)}',
+    '.ms-track.ax-line.ax-line-in::before{animation:ax-bar 1.5s var(--ax-ease) .1s backwards}',
+    '}',
+
+    /* milestone: tablet + mobile vertical timeline */
+    '@media (max-width:991.98px){',
+    /* hidden state */
+    '.ms-item.ax-line:not(.ax-line-in) :is(.ms-card__year,.ms-card__pre,.ms-card__title,.ms-card__desc,.ms-node__dot){opacity:0}',
+    '.ms-item.ax-line:not(.ax-line-in)::before{scale:1 0}',
+    '.ms-item.is-active.ax-line:not(.ax-line-in) .ms-card{background-color:transparent;border-color:transparent}',
+    /* year left se */
+    '.ms-item.ax-line-in .ms-card__year{animation:ax-ms-left .7s var(--ax-ease) var(--delay,0s) backwards}',
+    /* dot pop */
+    '.ms-item.ax-line-in .ms-node__dot{animation:ax-ms-pop .5s var(--ax-ease) calc(var(--delay,0s) + .15s) backwards}',
+    /* text right se, ek ke baad ek */
+    '.ms-item.ax-line-in .ms-card__pre{animation:ax-ms-right .7s var(--ax-ease) calc(var(--delay,0s) + .15s) backwards}',
+    '.ms-item.ax-line-in .ms-card__title{animation:ax-ms-right .7s var(--ax-ease) calc(var(--delay,0s) + .23s) backwards}',
+    '.ms-item.ax-line-in .ms-card__desc{animation:ax-ms-right .7s var(--ax-ease) calc(var(--delay,0s) + .31s) backwards}',
+    /* line upar se neeche */
+    '.ms-item.ax-line::before{transform-origin:center top}',
+    '.ms-item.ax-line-in::before{animation:ax-ms-line .6s ease-out calc(var(--delay,0s) + .3s) backwards}',
+    /* 2026 ka red background */
+    '.ms-item.is-active.ax-line-in .ms-card{animation:ax-ms-bg .7s ease var(--delay,0s) backwards}',
+    '}',
+    '@keyframes ax-ms-left{from{opacity:0;translate:-24px 0}to{opacity:1;translate:0 0}}',
+    '@keyframes ax-ms-right{from{opacity:0;translate:28px 0}to{opacity:1;translate:0 0}}',
+    '@keyframes ax-ms-pop{from{opacity:0;scale:.2}to{opacity:1;scale:1}}',
+    '@keyframes ax-ms-line{from{scale:1 0}to{scale:1 1}}',
+    '@keyframes ax-ms-bg{from{background-color:transparent;border-color:transparent}}'
   ].join('');
 
   var styleEl = document.createElement('style');
@@ -114,9 +146,9 @@
   R('.journey__head .section-title', 'up');
   R('.journey__lead', 'up', { delay: 0.1 });
   if (isTablet) {
-    R('.ms-slider', 'up', { delay: 0.1 });
+    R('.ms-item', 'line', { stagger: 0.18 });
   } else {
-    R('.ms-slider', 'line');
+    R('.ms-track', 'line');
     R('.ms-item--top .ms-card', 'down', { stagger: 0.14 });
     R('.ms-item--bottom .ms-card', 'up', { delay: 0.07, stagger: 0.14 });
     R('.ms-node__dot', 'pop', { delay: 0.15, stagger: 0.07 });
@@ -198,6 +230,7 @@
       var delay = m.delay + Math.min(i * m.stagger, 0.5);
 
       if (m.type === 'line') {
+        el.style.setProperty('--delay', delay.toFixed(2) + 's');
         el.classList.add('ax-line-in');
         return;
       }
@@ -241,70 +274,81 @@
 
   /* ---------------------------------------------------------
      4. COUNT-UP NUMBERS (17, 22, 34th, 11th, 95%, 18.7 LPA, 300+, 100%)
+     - HTML ka asli number tab tak waisa hi rehta hai jab tak animation
+       sach me start na ho (kabhi 0 par nahi atkega)
+     - safety timer: rAF ruk bhi jaaye to final value set ho jaati hai
      --------------------------------------------------------- */
   function setupCounters() {
-    var items = [];
     var sel = '.collab__num, .impact-card__stat, .award-card__rank:not(.award-card__rank--text)';
+    var map = new Map();
 
     document.querySelectorAll(sel).forEach(function (el) {
       if (/[-\u2013]/.test(el.textContent)) return; /* "5-7 LPA" skip */
-      var node = null;
-      for (var i = 0; i < el.childNodes.length; i++) {
-        var n = el.childNodes[i];
-        if (n.nodeType === 3 && /\d/.test(n.nodeValue)) {
-          node = n;
-          break;
-        }
-      }
-      if (!node) return;
-      var match = /(\d+(?:\.\d+)?)/.exec(node.nodeValue);
-      if (!match) return;
 
-      var info = {
-        el: el,
+      var node = Array.prototype.find.call(el.childNodes, function (n) {
+        return n.nodeType === 3 && /\d/.test(n.nodeValue);
+      });
+      if (!node) return;
+
+      var original = node.nodeValue;
+      var match = /(\d+(?:\.\d+)?)/.exec(original);
+
+      map.set(el, {
         node: node,
-        pre: node.nodeValue.slice(0, match.index),
-        suf: node.nodeValue.slice(match.index + match[0].length),
+        original: original,
+        pre: original.slice(0, match.index),
+        suf: original.slice(match.index + match[0].length),
         num: parseFloat(match[1]),
         dec: (match[1].split('.')[1] || '').length
-      };
-      node.nodeValue = info.pre + (0).toFixed(info.dec) + info.suf;
-      items.push(info);
+      });
     });
 
-    if (!items.length) return;
+    if (!map.size) return;
 
-    var ioCount = new IntersectionObserver(
+    var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (e) {
           if (!e.isIntersecting) return;
-          ioCount.unobserve(e.target);
-          var info = items.filter(function (x) {
-            return x.el === e.target;
-          })[0];
-          if (info) run(info);
+          io.unobserve(e.target);
+          run(map.get(e.target));
         });
       },
-      { threshold: 0.6 }
+      { threshold: 0.1 }
     );
 
-    items.forEach(function (info) {
-      ioCount.observe(info.el);
+    map.forEach(function (info, el) {
+      io.observe(el);
     });
 
     function run(info) {
       var dur = 1600;
+      var wait = 300;
       var start = null;
+      var done = false;
+
+      function show(value) {
+        info.node.nodeValue = info.pre + value.toFixed(info.dec) + info.suf;
+      }
+
+      function finish() {
+        done = true;
+        info.node.nodeValue = info.original;
+      }
+
       function frame(ts) {
+        if (done) return;
         if (start === null) start = ts;
         var p = Math.min((ts - start) / dur, 1);
-        var eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p); /* easeOutExpo */
-        info.node.nodeValue = info.pre + (info.num * eased).toFixed(info.dec) + info.suf;
-        if (p < 1) requestAnimationFrame(frame);
+        if (p === 1) return finish();
+        show(info.num * (1 - Math.pow(2, -10 * p))); /* easeOutExpo */
+        requestAnimationFrame(frame);
       }
+
+      show(0);
       setTimeout(function () {
         requestAnimationFrame(frame);
-      }, 300);
+      }, wait);
+      setTimeout(finish, wait + dur + 500); /* safety */
     }
   }
 
